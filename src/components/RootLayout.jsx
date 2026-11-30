@@ -7,7 +7,6 @@ import { getLevelFromExp, getLevelAccent } from '../utils/levelHelper';
 import Avatar from './Avatar';
 import { PageSkeleton } from './ui/Skeleton';
 import ThemeToggle from './ui/ThemeToggle';
-import { isAdProtectedRoute } from '../utils/adAccess';
 
 const WelcomeModal = lazy(() => import('./WelcomeModal'));
 
@@ -80,18 +79,6 @@ export default function RootLayout() {
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname]);
-
-  // Nếu trước đó user Free vừa nạp script quảng cáo trong SPA và chuyển sang khoá chính,
-  // hard-reload 1 nhịp để xoá sạch listener/popup của ad script khỏi RAM.
-  useEffect(() => {
-    if (
-      typeof window !== 'undefined' &&
-      window.__dthtAdsLoaded &&
-      isAdProtectedRoute(location.pathname)
-    ) {
-      window.location.replace(`${location.pathname}${location.search}${location.hash}`);
-    }
-  }, [location.pathname, location.search, location.hash]);
 
   useEffect(() => {
     const cleanup = scheduleIdleTask(() => setShouldLoadWelcomeModal(true));

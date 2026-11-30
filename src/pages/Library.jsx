@@ -7,7 +7,6 @@ import { sanitizeExternalUrl } from '../utils/urlSecurity';
 import { getDocumentKindMeta } from '../lib/documents';
 import RankSeal from '../components/ui/RankSeal';
 import Avatar from '../components/Avatar';
-import AdScripts from '../components/AdScripts';
 
 const THPT_CATEGORIES = [
   { label: 'Tất cả môn', value: '' },
@@ -463,8 +462,6 @@ export default function Library() {
           </div>
         </header>
 
-        <AdScripts scripts={['abscloud']} containerClassName="mb-6" />
-
         {/* Documents Grid */}
         <main>
           {loading ? (
@@ -625,7 +622,6 @@ export default function Library() {
               </button>
             </div>
           )}
-          <AdScripts scripts={['bauval']} containerClassName="mt-6" />
         </main>
       </div>
 

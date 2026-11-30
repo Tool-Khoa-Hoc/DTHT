@@ -10,7 +10,6 @@ import { toGpa4, gpaSemester, gpaCumulative, getGpaScale } from '../lib/admissio
 import { SUBJECTS, SUBJECT_LABEL, canonicalSubjects } from '../lib/admission/subjects';
 import { COMBOS, allComboScores } from '../lib/admission/combos';
 import { migrateLegacyScores, saveScoreEntry } from '../lib/admission/scores';
-import AdScripts from '../components/AdScripts';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -1820,7 +1819,6 @@ export default function GPACalculator() {
               </section>
             </>
           )}
-          <AdScripts containerClassName="pt-2" />
         </main>
       </div>
 

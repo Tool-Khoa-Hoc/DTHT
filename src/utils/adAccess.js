@@ -1,9 +1,5 @@
 export function hasActiveCourseSubscription(profile) {
-  if (!profile) return false;
-  if (profile.role === 'admin' || profile.role === 'collaborator') {
-    return true;
-  }
-  if (!profile.is_vip) {
+  if (!profile || !profile.is_vip) {
     return false;
   }
   if (!profile.vip_expired_at) {
@@ -13,7 +9,14 @@ export function hasActiveCourseSubscription(profile) {
   return Number.isNaN(expiresAt) || expiresAt > Date.now();
 }
 
+export function isAdPreviewForced() {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return params.get('ads') === 'preview' || params.get('ads') === '1';
+}
+
 export function shouldShowAdsForUser({ authLoading, profile }) {
+  if (isAdPreviewForced()) return true;
   if (authLoading) return false;
   return !hasActiveCourseSubscription(profile);
 }

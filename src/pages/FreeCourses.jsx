@@ -20,7 +20,6 @@ import SubjectCard from '../components/ui/SubjectCard';
 import ProgressBar from '../components/ui/ProgressBar';
 import SessionBar from '../components/ui/SessionBar';
 import RankSeal from '../components/ui/RankSeal';
-import AdScripts from '../components/AdScripts';
 
 const IFRAME_STALL_MS = 9000;
 
@@ -607,8 +606,6 @@ export default function FreeCourses() {
           )}
         </section>
 
-        <AdScripts enabled={!isFullscreen} scripts={['abscloud']} containerClassName="py-1" />
-
         {/* ═══ STEP 3: EMBEDDED COURSE VIEWER ═══ */}
         <section
           ref={viewerSectionRef}
@@ -807,9 +804,6 @@ export default function FreeCourses() {
           </div>
         </section>
       </div>
-
-      {/* Quảng cáo chỉ hiển thị cho người chưa đăng ký khoá chính */}
-      <AdScripts enabled={!isFullscreen} scripts={['bauval']} />
 
       {/* ═══ FULLSCREEN FOCUS MODAL ═══ */}
       {isFullscreen && activeCourse && (

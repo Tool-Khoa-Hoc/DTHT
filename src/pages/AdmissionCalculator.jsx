@@ -9,7 +9,6 @@ import { SUBJECTS, canonicalSubjects } from '../lib/admission/subjects';
 import { COMBOS as COMBO_DEFS, comboRawScore } from '../lib/admission/combos';
 import { bcaCombinedScore, integrated100Score, hcmutCombinedScore } from '../lib/admission/formulas';
 import ProgressBar from '../components/ui/ProgressBar';
-import AdScripts from '../components/AdScripts';
 
 // Tổ hợp dùng chung từ lib/admission/combos.js (đầy đủ — không còn bản 8 tổ
 // hợp tự khai trong trang). Dạng rút gọn { mã: [môn...] } cho các vòng lặp cũ.
@@ -827,8 +826,6 @@ export default function AdmissionCalculator() {
             </p>
           </div>
         </section>
-
-        <AdScripts containerClassName="pt-1 pb-2" />
 
         <p className="text-[11px] text-muted text-center leading-relaxed pb-4">
           Điểm bạn nhập được dùng để ước tính khả năng ở trang Tìm trường. Ước tính dựa trên điểm chuẩn

@@ -247,122 +247,75 @@ export default function CourseComboHs12() {
         </span>
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <RankSeal size="sm" icon="workspace_premium" label="Khóa học Đặc biệt · 2K9" />
-                <span className="paper-chip bg-jade-soft text-jade border-jade-border font-bold">
-                  Mùa thi THPT 2027
-                </span>
-              </div>
-
-              <h1 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-display font-extrabold leading-tight tracking-tight text-foreground">
-                COMBO ĐTHT – HS12 (2K9)
-                <span className="block mt-1 text-primary">
-                  <span className="brush-underline">Chinh phục Đại học 2027</span>
-                </span>
-              </h1>
-
-              <p className="text-secondary-text text-sm sm:text-base leading-relaxed max-w-2xl">
-                Gói đồng hành toàn diện dành riêng cho học sinh lớp 12 (2K9): kết nối kho tài liệu chọn lọc, hệ thống bài giảng đa môn, lộ trình chiến lược và cộng đồng thi đua học tập mỗi ngày.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  to="/hoc-online"
-                  className="btn-arena btn-arena-primary"
-                >
-                  <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                    cast_for_education
-                  </span>
-                  <span>Vào Kho Học Online Ngay</span>
-                </Link>
-
-                {!isEnrolled && (
-                  <button
-                    type="button"
-                    onClick={handleCreateOrOpenOrder}
-                    disabled={creatingOrder}
-                    className="btn-arena btn-arena-gold"
-                  >
-                    <span className="material-symbols-outlined text-xl" aria-hidden="true">
-                      bolt
-                    </span>
-                    <span>
-                      {creatingOrder
-                        ? 'Đang tạo mã...'
-                        : activeOrder
-                          ? 'Xem thông tin chuyển khoản'
-                          : 'Đăng ký gói VIP · Chỉ 50.000đ'}
-                    </span>
-                  </button>
-                )}
-
-                <Link
-                  to="/library"
-                  className="btn-arena btn-arena-secondary"
-                >
-                  <span className="material-symbols-outlined text-lg text-accent" aria-hidden="true">
-                    folder_open
-                  </span>
-                  <span>Xem tài liệu miễn phí</span>
-                </Link>
-
-                <Link
-                  to="/khoa-hoc-free"
-                  className="btn-arena btn-arena-secondary"
-                >
-                  <span className="material-symbols-outlined text-lg text-jade" aria-hidden="true">
-                    school
-                  </span>
-                  <span>Khoá học Free</span>
-                </Link>
-              </div>
+          <div className="max-w-3xl space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <RankSeal size="sm" icon="workspace_premium" label="Khóa học Đặc biệt · 2K9" />
+              <span className="paper-chip bg-jade-soft text-jade border-jade-border font-bold">
+                Mùa thi THPT 2027
+              </span>
             </div>
 
-            {/* Price Summary Card */}
-            <div className="lg:col-span-5">
-              <div className="imperial-frame p-6 relative overflow-hidden">
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold uppercase tracking-wider text-secondary-text">
-                    Học phí ưu đãi trọn gói
-                  </span>
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-gold-soft text-gold-dark border border-gold">
-                    Trọn mùa thi 2027
-                  </span>
-                </div>
+            <h1 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-display font-extrabold leading-tight tracking-tight text-foreground">
+              COMBO ĐTHT – HS12 (2K9)
+              <span className="block mt-1 text-primary">
+                <span className="brush-underline">Chinh phục Đại học 2027</span>
+              </span>
+            </h1>
 
-                <div className="flex items-baseline gap-3 mb-2">
-                  <span className="text-4xl sm:text-5xl font-display font-extrabold text-primary tabular">
-                    50.000đ
-                  </span>
-                  <span className="text-sm text-muted-foreground line-through tabular">299.000đ</span>
-                </div>
-                <p className="text-xs text-secondary-text mb-5">
-                  Thanh toán 1 lần duy nhất qua VietQR — hỗ trợ đối soát nhanh và mở quyền xem qua Google Sheets.
-                </p>
+            <p className="text-secondary-text text-sm sm:text-base leading-relaxed max-w-2xl">
+              Gói đồng hành toàn diện dành riêng cho học sinh lớp 12 (2K9): kết nối kho tài liệu chọn lọc, hệ thống bài giảng đa môn, lộ trình chiến lược và cộng đồng thi đua học tập mỗi ngày.
+            </p>
 
-                <div className="space-y-2.5 pt-4 border-t border-border text-xs text-foreground">
-                  <div className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-jade text-base" aria-hidden="true">
-                      check_circle
-                    </span>
-                    <span>Truy cập toàn bộ tài nguyên Combo 2K9 đến hết kỳ thi 2027</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-jade text-base" aria-hidden="true">
-                      check_circle
-                    </span>
-                    <span>Mã chuyển khoản riêng gắn trực tiếp với tài khoản của bạn</span>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <span className="material-symbols-outlined text-jade text-base" aria-hidden="true">
-                      check_circle
-                    </span>
-                    <span>Đồng bộ và hỗ trợ trực tiếp khi có học liệu mới</span>
-                  </div>
-                </div>
-              </div>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link
+                to="/hoc-online"
+                className="btn-arena btn-arena-primary"
+              >
+                <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                  cast_for_education
+                </span>
+                <span>Vào Kho Học Online Ngay</span>
+              </Link>
+
+              {!isEnrolled && (
+                <button
+                  type="button"
+                  onClick={handleCreateOrOpenOrder}
+                  disabled={creatingOrder}
+                  className="btn-arena btn-arena-gold"
+                >
+                  <span className="material-symbols-outlined text-xl" aria-hidden="true">
+                    bolt
+                  </span>
+                  <span>
+                    {creatingOrder
+                      ? 'Đang tạo mã...'
+                      : activeOrder
+                        ? 'Xem thông tin chuyển khoản'
+                        : 'Đăng ký gói VIP · Chỉ 50.000đ'}
+                  </span>
+                </button>
+              )}
+
+              <Link
+                to="/library"
+                className="btn-arena btn-arena-secondary"
+              >
+                <span className="material-symbols-outlined text-lg text-accent" aria-hidden="true">
+                  folder_open
+                </span>
+                <span>Xem tài liệu miễn phí</span>
+              </Link>
+
+              <Link
+                to="/khoa-hoc-free"
+                className="btn-arena btn-arena-secondary"
+              >
+                <span className="material-symbols-outlined text-lg text-jade" aria-hidden="true">
+                  school
+                </span>
+                <span>Khoá học Free</span>
+              </Link>
             </div>
           </div>
         </div>

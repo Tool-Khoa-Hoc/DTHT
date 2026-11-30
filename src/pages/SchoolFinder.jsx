@@ -17,7 +17,6 @@ import { regionOfSchool, REGION_LABELS } from '../lib/admission/schools';
 import { bcaCombinedScore, integrated100Score } from '../lib/admission/formulas';
 import { migrateLegacyScores, getScore } from '../lib/admission/scores';
 import { loadCutoffs, clearCutoffCache, groupHistories } from '../lib/admission/cutoffs';
-import AdScripts from '../components/AdScripts';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -996,7 +995,6 @@ export default function SchoolFinder() {
                 )}
               </div>
             )}
-            <AdScripts containerClassName="pt-1 pb-2" />
             <p className="text-[11px] text-muted text-center pb-6">{DISCLAIMER}</p>
           </>
         )}
