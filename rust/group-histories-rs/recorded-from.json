@@ -1,0 +1,37 @@
+{
+  "unit": "src/lib/admission/cutoffs.js",
+  "files": 1,
+  "fingerprint": "bf9ee0654a95e295",
+  "cases": 13,
+  "cases_hash": "13c71ce8c7db0795",
+  "coverage": {
+    "lines": 550,
+    "reached": 402,
+    "files": [
+      {
+        "file": "src/lib/admission/combos.js",
+        "lines": 136,
+        "reached": 94,
+        "missed": "83-98, 102-112, 116-122, 125-132"
+      },
+      {
+        "file": "src/lib/admission/cutoffs.js",
+        "lines": 168,
+        "reached": 93,
+        "missed": "23-83, 86-97, 100-101"
+      },
+      {
+        "file": "src/lib/admission/distributions.js",
+        "lines": 62,
+        "reached": 33,
+        "missed": "27-32, 38-43, 46-48, 53-63, 66-68"
+      },
+      {
+        "file": "src/lib/admission/exams.js",
+        "lines": 184,
+        "reached": 182,
+        "missed": "179-180"
+      }
+    ]
+  }
+}
