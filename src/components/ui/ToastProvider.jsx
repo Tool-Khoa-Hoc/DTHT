@@ -5,17 +5,17 @@ const ToastContext = createContext(null);
 
 const TOAST_STYLES = {
   success: {
-    border: 'border-jade-border bg-jade-soft text-foreground',
+    border: 'border-jade-border bg-surface-tint-jade backdrop-blur-md text-foreground',
     icon: 'check_circle',
     iconColor: 'text-jade',
   },
   error: {
-    border: 'border-primary/40 bg-primary-soft text-foreground',
+    border: 'border-primary/40 bg-surface-tint-primary backdrop-blur-md text-foreground',
     icon: 'error',
     iconColor: 'text-primary',
   },
   warning: {
-    border: 'border-gold bg-gold-soft text-foreground',
+    border: 'border-gold bg-surface-tint-gold backdrop-blur-md text-foreground',
     icon: 'warning',
     iconColor: 'text-accent',
   },
@@ -74,7 +74,7 @@ export function ToastProvider({ children }) {
                   type="button"
                   onClick={() => dismiss(toast.id)}
                   aria-label="Đóng thông báo"
-                  className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                  className="min-w-8 min-h-8 flex items-center justify-center rounded-lg hover:bg-surface-alt text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-base" aria-hidden="true">
                     close

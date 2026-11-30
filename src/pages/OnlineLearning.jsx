@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../lib/supabase';
 import { useStudyTracker } from '../hooks/useStudyTracker';
@@ -285,6 +286,15 @@ export default function OnlineLearning() {
                   onClick={() => setRefreshSeed((prev) => prev + 1)}
                 >
                   Làm mới bảng nhúng
+                </ArenaButton>
+                <ArenaButton
+                  as={Link}
+                  to="/khoa-hoc-free"
+                  variant="gold"
+                  size="sm"
+                  icon="school"
+                >
+                  Khoá học Free (2K8)
                 </ArenaButton>
               </div>
             )}
@@ -681,7 +691,7 @@ export default function OnlineLearning() {
           role="dialog"
           aria-modal="true"
           aria-label={`Chế độ toàn khung: ${activeTeacher.title}`}
-          className="fixed inset-0 z-50 bg-background text-foreground flex flex-col"
+          className="fixed inset-0 z-[100] bg-background text-foreground flex flex-col"
         >
           {/* Compact Dual-Theme Top Bar */}
           <div className="shrink-0 px-3 sm:px-5 py-2.5 bg-paper border-b border-border flex flex-wrap items-center justify-between gap-2">
@@ -815,7 +825,7 @@ export default function OnlineLearning() {
           key={flash.id}
           role="status"
           aria-live="polite"
-          className="pointer-events-none fixed bottom-20 sm:bottom-6 right-4 z-50"
+          className="pointer-events-none fixed bottom-20 sm:bottom-6 right-4 z-[90]"
         >
           {flash.type === 'levelup' ? (
             <div className="imperial-frame bg-paper px-5 py-3.5 flex items-center gap-3 shadow-lg">
@@ -834,7 +844,7 @@ export default function OnlineLearning() {
               </div>
             </div>
           ) : (
-            <div className="paper-card border-jade-border bg-jade-soft px-4 py-2.5 flex items-center gap-2 shadow-md">
+            <div className="paper-card border-jade-border bg-surface-tint-jade px-4 py-2.5 flex items-center gap-2 shadow-md">
               <span className="material-symbols-outlined text-lg text-jade" aria-hidden="true">
                 bolt
               </span>

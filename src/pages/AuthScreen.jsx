@@ -386,8 +386,8 @@ export default function AuthScreen() {
       </span>
 
       {/* Top Navigation Header */}
-      <header className="relative z-10 flex items-center justify-between px-4 sm:px-6 lg:px-10 py-4 max-w-6xl mx-auto w-full">
-        <Link to="/home" className="flex items-center gap-2.5 group">
+      <header className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-6 lg:px-10 py-4 max-w-6xl mx-auto w-full">
+        <Link to="/home" className="flex items-center gap-2.5 min-w-0 group">
           <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-primary-soft border border-gold overflow-hidden no-shrink shadow-xs">
             <img
               src="/logo.webp"
@@ -397,23 +397,24 @@ export default function AuthScreen() {
               className="w-full h-full object-cover"
             />
           </div>
-          <div>
-            <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-foreground block leading-none">
+          <div className="min-w-0">
+            <span className="font-display font-extrabold text-sm sm:text-lg tracking-tight text-foreground block leading-none truncate">
               Đấu Trường Học Tập
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent">
+            <span className="text-[10px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-accent block truncate mt-0.5">
               Trạm Học Sinh Sinh Viên · 2027
             </span>
           </div>
         </Link>
 
-        <div className="flex items-center gap-2.5">
-          <ThemeToggle variant="compact" />
+        <div className="flex items-center gap-2 no-shrink">
+          <ThemeToggle variant="compact" className="no-shrink" />
           <Link
             to="/home"
-            className="text-xs font-bold text-primary hover:text-primary-hover flex items-center gap-1 px-3 py-2 min-h-[36px] rounded-xl bg-primary-soft border border-primary/25 transition-colors"
+            className="text-xs font-bold text-primary hover:text-primary-hover flex items-center gap-1 px-2.5 sm:px-3 py-2 min-h-11 rounded-xl bg-primary-soft border border-primary/25 transition-colors whitespace-nowrap no-shrink"
           >
-            <span>Khám phá trước</span>
+            <span>Khám phá</span>
+            <span className="hidden sm:inline">trước</span>
             <span className="material-symbols-outlined text-sm" aria-hidden="true">
               arrow_forward
             </span>
@@ -790,7 +791,7 @@ export default function AuthScreen() {
                           aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                           aria-pressed={showPassword}
                           onClick={() => setShowPassword((prev) => !prev)}
-                          className="absolute right-1.5 h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-alt transition-colors flex items-center justify-center cursor-pointer"
+                          className="absolute right-1.5 h-10 w-10 rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-alt transition-colors flex items-center justify-center cursor-pointer"
                         >
                           <span
                             className="material-symbols-outlined text-xl"
@@ -843,7 +844,7 @@ export default function AuthScreen() {
                           onClick={() =>
                             setShowConfirmPassword((prev) => !prev)
                           }
-                          className="absolute right-1.5 h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-alt transition-colors flex items-center justify-center cursor-pointer"
+                          className="absolute right-1.5 h-10 w-10 rounded-lg text-muted-foreground hover:text-foreground hover:bg-surface-alt transition-colors flex items-center justify-center cursor-pointer"
                         >
                           <span
                             className="material-symbols-outlined text-xl"

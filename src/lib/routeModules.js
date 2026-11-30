@@ -13,6 +13,7 @@ export const routeModuleLoaders = {
   Collaborator: () => import('../pages/Collaborator'),
   UserProfile: () => import('../pages/UserProfile'),
   OnlineLearning: () => import('../pages/OnlineLearning'),
+  FreeCourses: () => import('../pages/FreeCourses'),
   Notes: () => import('../pages/Notes'),
   CourseComboHs12: () => import('../pages/CourseComboHs12'),
 };

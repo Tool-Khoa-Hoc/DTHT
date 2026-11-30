@@ -298,6 +298,18 @@ export default function StudyArena() {
     }
   }, [fetchCompletedCounts, fetchPublicProfilesByIds, showToast]);
 
+  // Close rank modal on Escape
+  useEffect(() => {
+    if (!isRankModalOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsRankModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isRankModalOpen]);
+
   // Initial load for leaderboard & my campaigns count
   useEffect(() => {
     let cancelled = false;
@@ -593,7 +605,7 @@ export default function StudyArena() {
               onClick={() => handleSelectTab('leaderboard')}
               className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'leaderboard'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
+                  ? 'bg-primary text-on-primary shadow-xs'
                   : 'text-secondary-text hover:text-foreground'
               }`}
             >
@@ -610,7 +622,7 @@ export default function StudyArena() {
               onClick={() => handleSelectTab('my_campaigns')}
               className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'my_campaigns'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
+                  ? 'bg-primary text-on-primary shadow-xs'
                   : 'text-secondary-text hover:text-foreground'
               }`}
             >
@@ -622,7 +634,7 @@ export default function StudyArena() {
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-full tabular ${
                     activeTab === 'my_campaigns'
-                      ? 'bg-paper/20 text-primary-foreground'
+                      ? 'bg-paper/20 text-on-primary'
                       : 'bg-paper border border-border text-foreground'
                   }`}
                 >
@@ -638,7 +650,7 @@ export default function StudyArena() {
               onClick={() => handleSelectTab('public')}
               className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'public'
-                  ? 'bg-primary text-primary-foreground shadow-xs'
+                  ? 'bg-primary text-on-primary shadow-xs'
                   : 'text-secondary-text hover:text-foreground'
               }`}
             >
@@ -836,7 +848,7 @@ export default function StudyArena() {
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition-all cursor-pointer ${
                       leaderboardMode === 'daily'
-                        ? 'bg-primary text-primary-foreground shadow-2xs'
+                        ? 'bg-primary text-on-primary shadow-2xs'
                         : 'text-secondary-text hover:text-foreground'
                     }`}
                   >
@@ -853,7 +865,7 @@ export default function StudyArena() {
                     }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1 transition-all cursor-pointer ${
                       leaderboardMode === 'all_time'
-                        ? 'bg-primary text-primary-foreground shadow-2xs'
+                        ? 'bg-primary text-on-primary shadow-2xs'
                         : 'text-secondary-text hover:text-foreground'
                     }`}
                   >
@@ -1029,7 +1041,7 @@ export default function StudyArena() {
                                     {scholar.display_name || 'Sĩ tử ẩn danh'}
                                   </p>
                                   {isMe && (
-                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary text-primary-foreground">
+                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary text-on-primary">
                                       Bạn
                                     </span>
                                   )}
@@ -1084,9 +1096,18 @@ export default function StudyArena() {
                                       {scholar.today_minutes > 0
                                         ? ` · Hôm nay ${scholar.today_minutes}p`
                                         : ''}
-                                      {scholar.study_streak > 0
-                                        ? ` · 🔥${scholar.study_streak}n`
-                                        : ''}
+                                      {scholar.study_streak > 0 && (
+                                        <span className="inline-flex items-center gap-0.5 ml-1">
+                                          <span aria-hidden="true">·</span>
+                                          <span
+                                            className="material-symbols-outlined text-[13px] text-accent align-text-bottom"
+                                            aria-hidden="true"
+                                          >
+                                            local_fire_department
+                                          </span>
+                                          <span className="tabular">{scholar.study_streak}n</span>
+                                        </span>
+                                      )}
                                     </p>
                                   </>
                                 )}
@@ -1280,7 +1301,7 @@ export default function StudyArena() {
                           type="button"
                           onClick={handleAddSubTarget}
                           aria-label="Thêm nhiệm vụ nhỏ"
-                          className="px-3 py-2 rounded-lg bg-primary text-primary-foreground text-xs font-bold cursor-pointer"
+                          className="px-3 py-2 rounded-lg bg-primary text-on-primary text-xs font-bold cursor-pointer"
                         >
                           Thêm
                         </button>
@@ -1534,7 +1555,7 @@ export default function StudyArena() {
                                   <button
                                     type="button"
                                     onClick={() => handleDeleteCampaign(camp.id)}
-                                    className="px-3 py-1 rounded-lg bg-primary text-primary-foreground text-xs font-bold cursor-pointer"
+                                    className="px-3 py-1 rounded-lg bg-primary text-on-primary text-xs font-bold cursor-pointer"
                                   >
                                     Xoá vĩnh viễn
                                   </button>
@@ -1812,14 +1833,17 @@ export default function StudyArena() {
       {/* RANK & LEVEL GUIDE MODAL */}
       {isRankModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-foreground/45 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-black/55 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setIsRankModalOpen(false)}
         >
           <div
-            className="imperial-frame w-full max-w-lg overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Hệ Thống Công Lực và Quân Hàm Chiến Dịch"
+            className="imperial-frame w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-paper">
+            <div className="shrink-0 px-6 py-4 border-b border-border flex items-center justify-between bg-paper">
               <div className="flex items-center gap-2">
                 <span className="material-symbols-outlined text-primary" aria-hidden="true">
                   military_tech
@@ -1832,7 +1856,7 @@ export default function StudyArena() {
                 type="button"
                 onClick={() => setIsRankModalOpen(false)}
                 aria-label="Đóng hộp thoại"
-                className="text-muted-foreground hover:text-foreground p-1 rounded-lg cursor-pointer"
+                className="text-muted-foreground hover:text-foreground w-10 h-10 flex items-center justify-center rounded-lg cursor-pointer"
               >
                 <span className="material-symbols-outlined" aria-hidden="true">
                   close
@@ -1840,7 +1864,7 @@ export default function StudyArena() {
               </button>
             </div>
 
-            <div className="p-6 space-y-3 max-h-[75vh] overflow-y-auto bg-surface">
+            <div className="p-6 space-y-3 flex-1 min-h-0 overflow-y-auto bg-surface">
               <div className="p-3.5 rounded-xl bg-jade-soft/50 border border-jade-border text-xs text-foreground leading-relaxed">
                 <strong>1. Cấp độ Công Lực (Lv &amp; EXP):</strong> Tích luỹ tự động mỗi phút bạn ôn tập tại{' '}
                 <strong>Học Online</strong> (+10 EXP/phút, tối đa 5 giờ/ngày + thưởng chuỗi ngày học liên tiếp).
@@ -1875,7 +1899,7 @@ export default function StudyArena() {
                             {tier.name}
                           </h4>
                           {isCurrent && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary text-primary-foreground">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary text-on-primary">
                               Quân hàm hiện tại
                             </span>
                           )}
@@ -1920,7 +1944,7 @@ function PodiumCard({ scholar, place, mode = 'daily', isCurrentUser }) {
       order: 'md:order-2 md:-mt-4',
       border:
         'border-gold ring-2 ring-gold/35 bg-gradient-to-b from-gold-soft/70 via-surface to-surface',
-      badgeBg: 'bg-primary text-primary-foreground border border-gold',
+      badgeBg: 'bg-primary text-on-primary border border-gold',
       label: 'TRẠNG NGUYÊN · TOP 1',
       icon: 'workspace_premium',
       avatarSize: 'w-20 h-20',
@@ -2008,7 +2032,18 @@ function PodiumCard({ scholar, place, mode = 'daily', isCurrentUser }) {
             <p className="text-[11px] text-secondary-text tabular">
               {formatStudyTime(scholar.study_seconds)}
               {todayMin > 0 ? ` · Hôm nay ${todayMin}p` : ''}
-              {scholar.study_streak > 0 ? ` · 🔥 ${scholar.study_streak} ngày` : ''}
+              {scholar.study_streak > 0 && (
+                <span className="inline-flex items-center gap-0.5 ml-1">
+                  <span aria-hidden="true">·</span>
+                  <span
+                    className="material-symbols-outlined text-[13px] text-accent align-text-bottom"
+                    aria-hidden="true"
+                  >
+                    local_fire_department
+                  </span>
+                  <span className="tabular">{scholar.study_streak} ngày</span>
+                </span>
+              )}
             </p>
           </>
         )}

@@ -13,7 +13,8 @@ export default function ThemeToggle({ variant = 'desktop', className = '' }) {
       <button
         type="button"
         onClick={toggleTheme}
-        className={`relative flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-alt text-foreground hover:bg-surface hover:border-gold transition-colors active:scale-95 cursor-pointer shadow-xs ${className}`.trim()}
+        aria-pressed={isDark}
+        className={`relative flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface-alt text-foreground hover:bg-surface hover:border-gold transition-colors active:scale-95 cursor-pointer shadow-xs ${className}`.trim()}
         title={isDark ? 'Chuyển sang Thư Phòng Sáng (Rice Paper Light)' : 'Chuyển sang Mặc Dạ Tối (Ink Night Dark)'}
         aria-label={isDark ? 'Chuyển sang Thư Phòng Sáng' : 'Chuyển sang Mặc Dạ Tối'}
       >

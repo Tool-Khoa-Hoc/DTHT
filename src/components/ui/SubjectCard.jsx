@@ -1,6 +1,12 @@
 import React from 'react';
 
-export default function SubjectCard({ subject, count, active = false, onSelect }) {
+export default function SubjectCard({
+  subject,
+  count,
+  active = false,
+  onSelect,
+  unitLabel = 'giáo viên · sheet',
+}) {
   const subjectCode = subject.id || 'DEFAULT';
   const badgeClass = active
     ? 'bg-white/20 text-white border border-white/30'
@@ -36,7 +42,7 @@ export default function SubjectCard({ subject, count, active = false, onSelect }
             active ? 'text-white/90' : 'text-secondary-text'
           }`}
         >
-          {count ?? subject.teachers?.length ?? 0} giáo viên · sheet
+          {count ?? subject.teachers?.length ?? 0} {unitLabel}
         </span>
       </span>
 

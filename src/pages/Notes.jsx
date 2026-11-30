@@ -149,6 +149,20 @@ export default function Notes() {
     fetchNotes();
   }, [fetchNotes]);
 
+  useEffect(() => {
+    if (!isModalOpen && !deleteConfirmId) return;
+    const handleKeyDown = (e) => {
+      if (e.key !== 'Escape') return;
+      if (deleteConfirmId) {
+        setDeleteConfirmId(null);
+      } else if (isModalOpen && !isSaving) {
+        closeModal();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isModalOpen, deleteConfirmId, isSaving]);
+
   const openModal = (note = null) => {
     if (note) {
       setEditingNote(note);
@@ -542,11 +556,15 @@ export default function Notes() {
       {/* Modal Thêm / Sửa Ghi chú */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-[100] bg-foreground/45 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={closeModal}
+          className="fixed inset-0 z-[100] bg-black/55 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => {
+            if (!isSaving) closeModal();
+          }}
         >
           <div
-            className="imperial-frame w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            role="dialog"
+            aria-modal="true"
+            className="imperial-frame w-full max-w-2xl overflow-hidden flex flex-col max-h-[90dvh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -678,11 +696,13 @@ export default function Notes() {
       {/* Confirmation Modal for Delete */}
       {deleteConfirmId && (
         <div
-          className="fixed inset-0 z-[110] bg-foreground/45 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[110] bg-black/55 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setDeleteConfirmId(null)}
         >
           <div
-            className="imperial-frame w-full max-w-sm p-6 bg-surface shadow-2xl space-y-4"
+            role="alertdialog"
+            aria-modal="true"
+            className="imperial-frame w-full max-w-sm max-h-[90dvh] overflow-y-auto p-6 bg-surface shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">

@@ -7,6 +7,7 @@ import { getLevelFromExp, getLevelAccent } from '../utils/levelHelper';
 import Avatar from './Avatar';
 import { PageSkeleton } from './ui/Skeleton';
 import ThemeToggle from './ui/ThemeToggle';
+import { isAdProtectedRoute } from '../utils/adAccess';
 
 const WelcomeModal = lazy(() => import('./WelcomeModal'));
 
@@ -80,16 +81,40 @@ export default function RootLayout() {
     mainRef.current?.scrollTo({ top: 0, behavior: 'instant' });
   }, [location.pathname]);
 
+  // Nếu trước đó user Free vừa nạp script quảng cáo trong SPA và chuyển sang khoá chính,
+  // hard-reload 1 nhịp để xoá sạch listener/popup của ad script khỏi RAM.
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.__dthtAdsLoaded &&
+      isAdProtectedRoute(location.pathname)
+    ) {
+      window.location.replace(`${location.pathname}${location.search}${location.hash}`);
+    }
+  }, [location.pathname, location.search, location.hash]);
+
   useEffect(() => {
     const cleanup = scheduleIdleTask(() => setShouldLoadWelcomeModal(true));
     return cleanup;
   }, []);
 
+  useEffect(() => {
+    if (!isMobileMenuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMobileMenuOpen]);
+
   if (loading && !user) {
     return <PageSkeleton />;
   }
 
-  const isPublicBrowseRoute = location.pathname === '/home';
+  const isPublicBrowseRoute =
+    location.pathname === '/home' || location.pathname === '/khoa-hoc-free';
   const currentDestination = `${location.pathname}${location.search}`;
   const authLinkWithNext = `/auth?next=${encodeURIComponent(currentDestination)}`;
 
@@ -187,6 +212,13 @@ export default function RootLayout() {
             preloadKey="Library"
             icon="folder_open"
             label="Tài Liệu Học Free"
+            currentPath={location.pathname}
+          />
+          <SidebarLink
+            to="/khoa-hoc-free"
+            preloadKey="FreeCourses"
+            icon="school"
+            label="Khoá học Free"
             currentPath={location.pathname}
           />
           <SidebarLink
@@ -290,7 +322,7 @@ export default function RootLayout() {
                 disabled={isSigningOut}
                 title="Đăng xuất tài khoản"
                 aria-label="Đăng xuất tài khoản"
-                className="flex w-10 items-center justify-center rounded-xl border border-border bg-surface text-secondary-text hover:bg-primary-soft hover:text-primary hover:border-primary/35 transition-colors cursor-pointer no-shrink disabled:opacity-50"
+                className="flex min-w-11 items-center justify-center rounded-xl border border-border bg-surface text-secondary-text hover:bg-primary-soft hover:text-primary hover:border-primary/35 transition-colors cursor-pointer no-shrink disabled:opacity-50"
               >
                 <span
                   className={`material-symbols-outlined text-lg ${isSigningOut ? 'animate-spin' : ''}`}
@@ -318,11 +350,13 @@ export default function RootLayout() {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-[100] md:hidden">
           <div
-            className="absolute inset-0 bg-foreground/40 backdrop-blur-xs"
+            className="absolute inset-0 bg-black/55 dark:bg-black/70 backdrop-blur-xs"
             onClick={() => setIsMobileMenuOpen(false)}
           />
           <aside
             id="mobile-main-menu"
+            role="dialog"
+            aria-modal="true"
             className="safe-top animate-page-in absolute left-0 top-0 bottom-0 flex w-72 flex-col border-r border-border bg-paper shadow-xl"
             aria-label="Menu chính"
           >
@@ -338,7 +372,7 @@ export default function RootLayout() {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-surface-alt border border-border text-foreground active:bg-surface-hover cursor-pointer"
+                className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-alt border border-border text-foreground active:bg-surface-hover cursor-pointer"
                 aria-label="Đóng menu"
               >
                 <span className="material-symbols-outlined" aria-hidden="true">close</span>
@@ -358,6 +392,7 @@ export default function RootLayout() {
               <SidebarLink to="/schools" preloadKey="SchoolFinder" icon="apartment" label="Trường phù hợp" currentPath={location.pathname} />
               <SidebarLink to="/roadmap" preloadKey="Roadmap" icon="timeline" label="Lộ trình" currentPath={location.pathname} />
               <SidebarLink to="/library" preloadKey="Library" icon="folder_open" label="Tài Liệu Học Free" currentPath={location.pathname} />
+              <SidebarLink to="/khoa-hoc-free" preloadKey="FreeCourses" icon="school" label="Khoá học Free" currentPath={location.pathname} />
               <SidebarLink
                 to="/courses/combo-dtht-hs12-2k9-chinh-phuc-dai-hoc"
                 preloadKey="CourseComboHs12"
@@ -466,7 +501,7 @@ export default function RootLayout() {
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-surface-alt border border-border text-foreground transition-colors active:bg-surface-hover cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-alt border border-border text-foreground transition-colors active:bg-surface-hover cursor-pointer"
               aria-label="Menu"
               aria-controls="mobile-main-menu"
               aria-expanded={isMobileMenuOpen}
@@ -478,7 +513,7 @@ export default function RootLayout() {
 
         <main
           ref={mainRef}
-          className="has-bottom-nav flex-1 overflow-y-auto pb-20 md:pb-0 relative"
+          className="has-bottom-nav md:scroll-pb-6 flex-1 overflow-y-auto pb-20 md:pb-0 relative"
         >
           <Outlet />
           {shouldLoadWelcomeModal ? (
@@ -542,7 +577,7 @@ function SidebarLink({ to, preloadKey, icon, label, currentPath }) {
       className={`group flex items-center gap-3 px-3.5 py-2.5 rounded-xl font-semibold text-sm transition-all border ${
         isActive
           ? 'bg-primary text-on-primary border-primary-hover shadow-xs font-bold'
-          : 'border-transparent text-secondary-text hover:bg-surface-alt hover:text-foreground hover:border-border'
+          : 'border-transparent text-charcoal hover:bg-surface-alt hover:text-foreground hover:border-border'
       }`}
     >
       <span

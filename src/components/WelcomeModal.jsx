@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import Button from './ui/Button';
@@ -22,7 +22,7 @@ export default function WelcomeModal() {
     }
   });
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     if (dontShowAgain) {
       try {
         window.localStorage.setItem(WELCOME_MODAL_DISMISSED_KEY, 'true');
@@ -31,7 +31,18 @@ export default function WelcomeModal() {
       }
     }
     setIsOpen(false);
-  };
+  }, [dontShowAgain]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        handleClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, handleClose]);
 
   const handleJoinNow = () => {
     handleClose();
@@ -45,12 +56,16 @@ export default function WelcomeModal() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-foreground/45 backdrop-blur-xs">
+    <div
+      onClick={handleClose}
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/55 dark:bg-black/70 backdrop-blur-xs"
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="welcome-modal-title"
-        className="relative w-full max-w-lg imperial-frame overflow-hidden p-6 sm:p-8"
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto imperial-frame p-6 sm:p-8"
       >
         <span
           aria-hidden="true"
@@ -63,7 +78,7 @@ export default function WelcomeModal() {
           type="button"
           onClick={handleClose}
           aria-label="Đóng cửa sổ chào mừng"
-          className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-surface-alt hover:bg-muted text-secondary-text hover:text-foreground border border-border transition-colors cursor-pointer"
+          className="absolute top-4 right-4 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-surface-alt hover:bg-muted text-secondary-text hover:text-foreground border border-border transition-colors cursor-pointer"
         >
           <span className="material-symbols-outlined text-xl" aria-hidden="true">
             close
@@ -146,6 +161,7 @@ export default function WelcomeModal() {
             <button
               type="button"
               disabled={isGoogleLoading}
+              aria-busy={isGoogleLoading}
               onClick={async () => {
                 if (dontShowAgain) {
                   try {
@@ -164,7 +180,7 @@ export default function WelcomeModal() {
               }}
               className="w-full min-h-[46px] px-4 py-2.5 mb-2.5 rounded-xl bg-surface hover:bg-surface-alt border-2 border-border-strong hover:border-gold text-foreground font-bold text-sm flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-60 shadow-xs"
             >
-              <svg className="h-4 w-4 no-shrink" viewBox="0 0 24 24" aria-hidden="true">
+              <svg className="h-5 w-5 no-shrink" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
                   fill="#4285F4"

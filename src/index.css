@@ -21,12 +21,14 @@
   --color-paper: #FDFBF6;
   --color-surface: #FFFFFF;
   --color-surface-alt: #F3EDE2;
+  --color-surface-hover: #EFE8DA;
   --color-muted: #EFE8DA;
 
   /* Mực tàu & Chữ (WCAG AA/AAA verified trên #FAF7F0 & #FFFFFF) */
   --color-foreground: #1C1917;
   --color-charcoal: #26221F;
   --color-secondary-text: #57534E;
+  --color-text-secondary: #57534E;
   --color-muted-foreground: #78716C;
   --color-subtle: #A8A29E;
 
@@ -36,6 +38,7 @@
   --color-primary-soft: #FEF2F2;
   --color-primary-border: #FECACA;
   --color-on-primary: #FFFFFF;
+  --color-primary-foreground: #FFFFFF;
   --color-cinnabar-50: #FEF2F2;
   --color-cinnabar-100: #FEE2E2;
   --color-cinnabar-500: #DC2626;
@@ -61,11 +64,17 @@
   --color-completed-soft: #F0FDF4;
   --color-completed-border: #BBF7D0;
 
+  /* Nền phủ đục nhẹ cho Toast & SessionBar */
+  --color-surface-tint-jade: #E6F7F4;
+  --color-surface-tint-primary: #FDF0F0;
+  --color-surface-tint-gold: #FDF6DF;
+
   /* Viền & Focus ring */
   --color-border: #E7E0D2;
   --color-border-strong: #D6C7AE;
   --color-ring: #B91C1C;
   --color-destructive: #DC2626;
+  --color-danger: #DC2626;
 
   /* Bóng đổ ấm nhẹ kiểu giấy */
   --shadow-paper: 0 2px 8px -2px rgba(28, 25, 23, 0.05), 0 1px 3px 0 rgba(28, 25, 23, 0.04);
@@ -87,12 +96,14 @@ html.dark, :root.dark {
   --color-paper: #1A1714;
   --color-surface: #221E1A;
   --color-surface-alt: #2B2521;
+  --color-surface-hover: #332B24;
   --color-muted: #27221E;
 
   /* Chữ Bạch Ngọc Ánh Trăng & Mực Nhạt (WCAG AAA) */
   --color-foreground: #F5EFE6;
   --color-charcoal: #EAE2D5;
   --color-secondary-text: #BDB4A5;
+  --color-text-secondary: #BDB4A5;
   --color-muted-foreground: #8C8275;
   --color-subtle: #665D52;
 
@@ -102,6 +113,7 @@ html.dark, :root.dark {
   --color-primary-soft: rgba(220, 38, 38, 0.16);
   --color-primary-border: rgba(220, 38, 38, 0.35);
   --color-on-primary: #FFFFFF;
+  --color-primary-foreground: #FFFFFF;
   --color-cinnabar-50: rgba(220, 38, 38, 0.1);
   --color-cinnabar-100: rgba(220, 38, 38, 0.18);
   --color-cinnabar-500: #EF4444;
@@ -127,11 +139,17 @@ html.dark, :root.dark {
   --color-completed-soft: rgba(34, 197, 94, 0.15);
   --color-completed-border: rgba(34, 197, 94, 0.35);
 
+  /* Nền phủ đục nhẹ cho Toast & SessionBar */
+  --color-surface-tint-jade: #162C29;
+  --color-surface-tint-primary: #2E1918;
+  --color-surface-tint-gold: #2B2316;
+
   /* Viền Đồng Cổ & Thếp Vàng */
   --color-border: #332B24;
   --color-border-strong: #453A31;
   --color-ring: #DC2626;
   --color-destructive: #EF4444;
+  --color-danger: #EF4444;
 
   /* Bóng Đổ Sâu Của Nghiên Mực */
   --shadow-paper: 0 4px 16px -2px rgba(0, 0, 0, 0.45), 0 1px 3px 0 rgba(0, 0, 0, 0.3);
@@ -463,6 +481,7 @@ html.dark .btn-arena-jade {
 .subject-badge-DIA  { background-color: #CCFBF1; color: #0F766E; border-color: #99F6E4; }
 .subject-badge-DGNL { background-color: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
 .subject-badge-DGTD { background-color: #FFEDD5; color: #C2410C; border-color: #FED7AA; }
+.subject-badge-EBOOK { background-color: #FEF3C7; color: #92400E; border-color: #FDE68A; }
 .subject-badge-DEFAULT { background-color: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
 
 html.dark .subject-badge-TOAN { background-color: rgba(2, 132, 199, 0.16); color: #38BDF8; border-color: rgba(56, 189, 248, 0.35); }
@@ -475,6 +494,7 @@ html.dark .subject-badge-SU   { background-color: rgba(234, 88, 12, 0.16); color
 html.dark .subject-badge-DIA  { background-color: rgba(13, 148, 136, 0.16); color: #2DD4BF; border-color: rgba(45, 212, 191, 0.35); }
 html.dark .subject-badge-DGNL { background-color: rgba(220, 38, 38, 0.16); color: #F87171; border-color: rgba(248, 113, 113, 0.35); }
 html.dark .subject-badge-DGTD { background-color: rgba(234, 88, 12, 0.16); color: #FB923C; border-color: rgba(251, 146, 60, 0.35); }
+html.dark .subject-badge-EBOOK { background-color: rgba(229, 184, 66, 0.16); color: #FBBF24; border-color: rgba(251, 191, 36, 0.35); }
 html.dark .subject-badge-DEFAULT { background-color: rgba(220, 38, 38, 0.16); color: #F87171; border-color: rgba(248, 113, 113, 0.35); }
 
 .subject-solid-TOAN { background-color: #0284C7; color: #FFFFFF; border-color: #0369A1; }
@@ -487,6 +507,7 @@ html.dark .subject-badge-DEFAULT { background-color: rgba(220, 38, 38, 0.16); co
 .subject-solid-DIA  { background-color: #0D9488; color: #FFFFFF; border-color: #0F766E; }
 .subject-solid-DGNL { background-color: #B91C1C; color: #FFFFFF; border-color: #991B1B; }
 .subject-solid-DGTD { background-color: #EA580C; color: #FFFFFF; border-color: #C2410C; }
+.subject-solid-EBOOK { background-color: #B45309; color: #FFFFFF; border-color: #92400E; }
 .subject-solid-DEFAULT { background-color: #B91C1C; color: #FFFFFF; border-color: #991B1B; }
 
 /* Thích ứng các màu phụ bậc quân hàm/danh hiệu trong dark mode */
@@ -498,6 +519,7 @@ html.dark .text-sky-800,
 html.dark .text-sky-900 {
   color: #38BDF8 !important;
 }
+html.dark .border-sky-200,
 html.dark .border-sky-300 {
   border-color: rgba(56, 189, 248, 0.35) !important;
 }
@@ -507,8 +529,43 @@ html.dark .bg-indigo-50 {
 html.dark .text-indigo-700 {
   color: #818CF8 !important;
 }
+html.dark .text-indigo-800 {
+  color: #A5B4FC !important;
+}
+html.dark .border-indigo-200,
 html.dark .border-indigo-300 {
   border-color: rgba(129, 140, 248, 0.35) !important;
+}
+
+/* ═══════════ Safe-area & Navigation Motion Utilities ═══════════ */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+}
+.has-bottom-nav {
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: 6rem;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-page-in {
+  animation: page-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* ═══════════ Tối ưu hiển thị danh sách dài & Scrollbar ═══════════ */

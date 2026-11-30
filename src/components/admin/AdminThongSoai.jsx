@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Avatar from '../Avatar';
 
 export default function AdminThongSoai({
@@ -8,6 +8,15 @@ export default function AdminThongSoai({
   onToggleBangChu,
 }) {
   const [toggleConfirmTarget, setToggleConfirmTarget] = useState(null);
+
+  useEffect(() => {
+    if (!toggleConfirmTarget) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setToggleConfirmTarget(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [toggleConfirmTarget]);
 
   const handleConfirmToggle = () => {
     if (!toggleConfirmTarget) return;
@@ -220,11 +229,13 @@ export default function AdminThongSoai({
       {/* Confirmation Dialog */}
       {toggleConfirmTarget && (
         <div
-          className="fixed inset-0 z-[110] bg-foreground/45 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[110] bg-black/55 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setToggleConfirmTarget(null)}
         >
           <div
-            className="imperial-frame w-full max-w-sm p-6 bg-surface shadow-2xl space-y-4"
+            role="alertdialog"
+            aria-modal="true"
+            className="imperial-frame w-full max-w-sm max-h-[90dvh] overflow-y-auto p-6 bg-surface shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">

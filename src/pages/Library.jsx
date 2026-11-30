@@ -7,6 +7,7 @@ import { sanitizeExternalUrl } from '../utils/urlSecurity';
 import { getDocumentKindMeta } from '../lib/documents';
 import RankSeal from '../components/ui/RankSeal';
 import Avatar from '../components/Avatar';
+import AdScripts from '../components/AdScripts';
 
 const THPT_CATEGORIES = [
   { label: 'Tất cả môn', value: '' },
@@ -132,6 +133,20 @@ export default function Library() {
   useEffect(() => {
     fetchSavedBookmarks();
   }, [fetchSavedBookmarks]);
+
+  useEffect(() => {
+    if (!selectedDoc && !reportingDoc) return;
+    const handleKeyDown = (e) => {
+      if (e.key !== 'Escape') return;
+      if (reportingDoc) {
+        if (!isSubmittingReport) setReportingDoc(null);
+      } else if (selectedDoc) {
+        setSelectedDoc(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedDoc, reportingDoc, isSubmittingReport]);
 
   // Toggle Bookmark
   const handleToggleBookmark = async (docId, e) => {
@@ -448,6 +463,8 @@ export default function Library() {
           </div>
         </header>
 
+        <AdScripts scripts={['abscloud']} containerClassName="mb-6" />
+
         {/* Documents Grid */}
         <main>
           {loading ? (
@@ -608,17 +625,20 @@ export default function Library() {
               </button>
             </div>
           )}
+          <AdScripts scripts={['bauval']} containerClassName="mt-6" />
         </main>
       </div>
 
       {/* Document Detail Modal */}
       {selectedDoc && (
         <div
-          className="fixed inset-0 z-[100] bg-foreground/45 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-black/55 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setSelectedDoc(null)}
         >
           <div
-            className="imperial-frame w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh] bg-surface"
+            role="dialog"
+            aria-modal="true"
+            className="imperial-frame w-full max-w-2xl overflow-hidden flex flex-col max-h-[90dvh] bg-surface"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -868,11 +888,15 @@ export default function Library() {
       {/* Report Modal */}
       {reportingDoc && (
         <div
-          className="fixed inset-0 z-[110] bg-foreground/45 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setReportingDoc(null)}
+          className="fixed inset-0 z-[110] bg-black/55 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => {
+            if (!isSubmittingReport) setReportingDoc(null);
+          }}
         >
           <div
-            className="imperial-frame w-full max-w-md p-6 bg-surface shadow-2xl space-y-4"
+            role="dialog"
+            aria-modal="true"
+            className="imperial-frame w-full max-w-md max-h-[90dvh] overflow-y-auto p-6 bg-surface shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">

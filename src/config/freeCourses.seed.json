@@ -1,0 +1,741 @@
+{
+  "version": "2026-11-30",
+  "driveRootId": "15WZT7TuhlGQt7AHfILuySvNZhxmOAMeD",
+  "driveRootUrl": "https://drive.google.com/drive/folders/15WZT7TuhlGQt7AHfILuySvNZhxmOAMeD",
+  "ebookRootId": "1a5NSsGJZ2c-uSkoSuRGYCeC_WTGs5kxl",
+  "ebookRootUrl": "https://drive.google.com/drive/folders/1a5NSsGJZ2c-uSkoSuRGYCeC_WTGs5kxl",
+  "overviewSheetId": "1MowfI7WGO6GZf7tjyftm0_hPieZwoqAiWmU2bby3ZeA",
+  "overviewSheetUrl": "https://docs.google.com/spreadsheets/d/1MowfI7WGO6GZf7tjyftm0_hPieZwoqAiWmU2bby3ZeA/edit?usp=sharing",
+  "subjects": [
+    {
+      "id": "TOAN",
+      "label": "Môn Toán",
+      "shortLabel": "Toán",
+      "icon": "calculate",
+      "color": "#0ea5e9",
+      "folderId": "1kHizNNcPQlLdknF0omCefcEXFtxDF4hq"
+    },
+    {
+      "id": "LY",
+      "label": "Môn Vật Lí",
+      "shortLabel": "Vật Lí",
+      "icon": "science",
+      "color": "#6366f1",
+      "folderId": "1Jf4MXAOmO-cgyLvXe_NShCR0tdOTYAys"
+    },
+    {
+      "id": "HOA",
+      "label": "Môn Hoá học",
+      "shortLabel": "Hoá học",
+      "icon": "science",
+      "color": "#f59e0b",
+      "folderId": "1KfOrSOSNfVNW_wq-dQhbpVlTg7_BkB6Q"
+    },
+    {
+      "id": "SINH",
+      "label": "Môn Sinh học",
+      "shortLabel": "Sinh học",
+      "icon": "biotech",
+      "color": "#10b981",
+      "folderId": "1djjxjT1GHH34MvGRORWWYyXHi36U9sPa"
+    },
+    {
+      "id": "ANH",
+      "label": "Tiếng Anh",
+      "shortLabel": "Tiếng Anh",
+      "icon": "translate",
+      "color": "#7c3aed",
+      "folderId": "1LSCM1OzLia7t7lHEg6pv9Za0WazaC0f4"
+    },
+    {
+      "id": "VAN",
+      "label": "Môn Ngữ Văn",
+      "shortLabel": "Ngữ Văn",
+      "icon": "auto_stories",
+      "color": "#ec4899",
+      "folderId": "1Ayc8MyZQCh4_dE7lq3roGm4uY0IDPKc5"
+    },
+    {
+      "id": "SU",
+      "label": "Môn Lịch Sử",
+      "shortLabel": "Lịch Sử",
+      "icon": "history_edu",
+      "color": "#b45309",
+      "folderId": "1KuStbtZ5EUynM2CRp7518Ekg5qASdMXX"
+    },
+    {
+      "id": "DIA",
+      "label": "Môn Địa Lí",
+      "shortLabel": "Địa Lí",
+      "icon": "map",
+      "color": "#14b8a6",
+      "folderId": "1cANa8S1aan-HQR-XOmSw1hfi0g0BTq-S"
+    },
+    {
+      "id": "DGNL",
+      "label": "Đánh giá năng lực",
+      "shortLabel": "ĐGNL",
+      "icon": "psychology",
+      "color": "#ef4444",
+      "folderId": "1_xk2tX-EW7kw1hb45jy6z2rQSv1Duf9u"
+    },
+    {
+      "id": "DGTD",
+      "label": "Đánh giá tư duy",
+      "shortLabel": "ĐGTD",
+      "icon": "track_changes",
+      "color": "#f97316",
+      "folderId": "1MORe-9TeQ03dLfD2gTZKxT4p59TIpuRm"
+    },
+    {
+      "id": "EBOOK",
+      "label": "Ebook Khoá 2K8",
+      "shortLabel": "Ebook 2K8",
+      "icon": "menu_book",
+      "color": "#b45309",
+      "folderId": "1a5NSsGJZ2c-uSkoSuRGYCeC_WTGs5kxl"
+    }
+  ],
+  "courses": [
+    {
+      "id": "free-toan-duc",
+      "subjectId": "TOAN",
+      "teacher": "Thầy Đỗ Văn Đức - TENS",
+      "title": "TOÁN THẦY ĐỖ VĂN ĐỨC - 2K8 XPS TENS",
+      "note": "EA6 - Đồ thị hàm bậc ba · Đầy đủ K7 & K8",
+      "folderId": "1d8fM7Ky4cbpyl4vYZJ8N3blEKTzdG3-r",
+      "sheetId": "1OCUjZPeBE0bU5WeojKx8UNIelt3w1zAysgev5XeK-Cc",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1OCUjZPeBE0bU5WeojKx8UNIelt3w1zAysgev5XeK-Cc/edit?usp=sharing"
+    },
+    {
+      "id": "free-toan-ai",
+      "subjectId": "TOAN",
+      "teacher": "Thầy Nguyễn Đăng Ái (TDM)",
+      "title": "TOÁN THẦY NGUYỄN ĐĂNG ÁI - 2K8 XPS TDM",
+      "note": "TDMXX16 - Tích phân hàm trị tuyệt đối và lựa hàm",
+      "folderId": "1e9WBBOZ-ChJWhGc1fb1c1PE1ueFWYHbp",
+      "sheetId": "1xAsR4BDOd2bU-Paq8dVkPW5LQD4paOz7Phg1mxm225Q",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1xAsR4BDOd2bU-Paq8dVkPW5LQD4paOz7Phg1mxm225Q/edit?gid=0"
+    },
+    {
+      "id": "free-toan-huyen",
+      "subjectId": "TOAN",
+      "teacher": "Cô Ngọc Huyền LB",
+      "title": "TOÁN CÔ NGỌC HUYỀN LB - BON 2K8",
+      "note": "Theme 4 - Bài toán thực tế liên quan đến tốc độ thay đổi",
+      "folderId": "1ZUN5kl0ulh27cXq5saKK7va1Dr-nBfoF",
+      "sheetId": "1r5LNuf8SyzXQSM1M7RralXlRfHd53Tw_47zq9adjy5M",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1r5LNuf8SyzXQSM1M7RralXlRfHd53Tw_47zq9adjy5M/edit?usp=drive_link"
+    },
+    {
+      "id": "free-toan-shipper",
+      "subjectId": "TOAN",
+      "teacher": "Anh Shiper Toán - Trùm 12A3",
+      "title": "TOÁN ANH SHIPER - TRÙM 12A3",
+      "note": "Bài 8: Tiệm cận hàm hợp",
+      "folderId": "1Tk-oGkkIzuODAtfx4KJSYkrzKbyUTMzk",
+      "sheetId": "18BI0NixbPBaujusZqznovkLY9LyQjU6jXsxnK5IUBBM",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/18BI0NixbPBaujusZqznovkLY9LyQjU6jXsxnK5IUBBM/edit?gid=0"
+    },
+    {
+      "id": "free-toan-dpad",
+      "subjectId": "TOAN",
+      "teacher": "Toán DPAD",
+      "title": "TOÁN DPAD - KHOÁ TOÀN DIỆN 2K8",
+      "note": "Buổi 13-15: Tiếp tuyến, khoảng cách, diện tích",
+      "folderId": "1G3z5_N7jLxbhEPuCIj1-h11lDV-t3aRX",
+      "sheetId": "12QwXdRXfjwHa44YdQkiRSN505qEdtmBgbTc52e0gUxY",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/12QwXdRXfjwHa44YdQkiRSN505qEdtmBgbTc52e0gUxY/edit?gid=0"
+    },
+    {
+      "id": "free-toan-thuan",
+      "subjectId": "TOAN",
+      "teacher": "Thầy Hồ Thức Thuận",
+      "title": "TOÁN THẦY HỒ THỨC THUẬN - MCLASS 2K8",
+      "note": "Đã update bài mới",
+      "folderId": "1JnvQsuKTp5d_OEIKrLbRlaihRUEhzVKT",
+      "sheetId": "1htKcY89EHG7u3uHzjAWsCemy-Q7lDFrNL19MseCY-D4",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1htKcY89EHG7u3uHzjAWsCemy-Q7lDFrNL19MseCY-D4/edit?gid=0"
+    },
+    {
+      "id": "free-toan-tien",
+      "subjectId": "TOAN",
+      "teacher": "Thầy Nguyễn Phan Tiến",
+      "title": "TOÁN THẦY NGUYỄN PHAN TIẾN - COMBO ZPRO 2K8",
+      "note": "Bài 4: Toán thực tế Vectơ",
+      "folderId": "15o0COWQJ0hQg3IAJJjWOYvUXfeOunrrE",
+      "sheetId": "1RsC5fmmk5X3weh7twZuItttv9Oant4iq2HJRmYxDimc",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1RsC5fmmk5X3weh7twZuItttv9Oant4iq2HJRmYxDimc/edit?usp=sharing"
+    },
+    {
+      "id": "free-toan-dat",
+      "subjectId": "TOAN",
+      "teacher": "Thầy Nguyễn Tiến Đạt",
+      "title": "TOÁN THẦY NGUYỄN TIẾN ĐẠT - 2K8",
+      "note": "Bài 9: Nhận dạng đồ thị hàm số",
+      "folderId": "1RFeUxTPxUNQH8S3bU0QPCXaJnWOnwqgp",
+      "sheetId": "1-vB9nO7OmVAaJOmJd66u51a3WKmQrFseiNhfGWdRvd8",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1-vB9nO7OmVAaJOmJd66u51a3WKmQrFseiNhfGWdRvd8/edit?usp=sharing"
+    },
+    {
+      "id": "free-toan-map",
+      "subjectId": "TOAN",
+      "teacher": "Tổ Toán học Mapstudy",
+      "title": "TOÁN TỔ TOÁN HỌC MAPSTUDY - 2K8",
+      "note": "#1. M107 - Bài toán tính tốc độ nước dâng",
+      "folderId": "1fHaIhrnp8-OAiZVcsNFwJA-FpQZOuqDj",
+      "sheetId": "1xgijpYtFp7rF2KYRx66JZ9qGVf3cqJmMv3yXICtArXY",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1xgijpYtFp7rF2KYRx66JZ9qGVf3cqJmMv3yXICtArXY/edit?usp=sharing"
+    },
+    {
+      "id": "free-toan-kid",
+      "subjectId": "TOAN",
+      "teacher": "Anh Giáo Kid",
+      "title": "TOÁN ANH GIÁO KID - 2K8",
+      "note": "Đề kiểm tra toàn diện tháng 7",
+      "folderId": "10xBCn3AYhI53YcNtbJYur92qkYcX66yx",
+      "sheetId": "12YykWTbC8XncmveoemRw6bYf-iGEWDqtqFY8dpyTA4Q",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/12YykWTbC8XncmveoemRw6bYf-iGEWDqtqFY8dpyTA4Q/edit?usp=sharing"
+    },
+    {
+      "id": "free-toan-chi",
+      "subjectId": "TOAN",
+      "teacher": "Thầy Nguyễn Quốc Chí",
+      "title": "TOÁN THẦY NGUYỄN QUỐC CHÍ - Lớp 11 & Chuyên đề 12",
+      "note": "Chuyên đề web thầy đã phát hành",
+      "folderId": "18HVzPN4IItjtbud_IQhlgAPvBiNm2_D2",
+      "sheetId": "1B2ejHuU3aq3x59f9zVP08g6BY5rH9itRkTFGEfdF52w",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1B2ejHuU3aq3x59f9zVP08g6BY5rH9itRkTFGEfdF52w/edit?usp=drive_link"
+    },
+    {
+      "id": "free-toan-thanh",
+      "subjectId": "TOAN",
+      "teacher": "Thầy Thanh Dạy Toán",
+      "title": "TOÁN THẦY THANH DẠY TOÁN",
+      "note": "Buổi 12: Đơn điệu, cực trị, max-min hàm chứa trị tuyệt đối",
+      "folderId": "1qYHgSYFoDNmDZkMi-xfTQMK21eTsmsuG",
+      "sheetId": "1UA8IMZbM5kfz7aak_e29lLGXRdDny4DSwmtibbVUFl0",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1UA8IMZbM5kfz7aak_e29lLGXRdDny4DSwmtibbVUFl0/edit?gid=0"
+    },
+    {
+      "id": "free-ly-vna",
+      "subjectId": "LY",
+      "teacher": "Thầy Vũ Ngọc Anh",
+      "title": "LÝ THẦY VŨ NGỌC ANH - Trọn bộ IMO 2K8",
+      "note": "#14. Đề tổng ôn toàn diện chương 2",
+      "folderId": "1LJUI-L64AwQaxeOuGWRo0U09OHx-e5u7",
+      "sheetId": "10enIdv-ZpZp4MasJXqNt3p8rs3kX6TsAHaJDLxtco0U",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/10enIdv-ZpZp4MasJXqNt3p8rs3kX6TsAHaJDLxtco0U/edit?usp=sharing"
+    },
+    {
+      "id": "free-ly-vta",
+      "subjectId": "LY",
+      "teacher": "Thầy Vũ Tuấn Anh",
+      "title": "LÝ THẦY VŨ TUẤN ANH - MCLASS 2K8",
+      "note": "Bài 9: Đồ thị nhiệt tiếp",
+      "folderId": "1iuiDpQJWd1iVvOlqULQufafPB_jvBGya",
+      "sheetId": "134Xagt0z1VY5_hJ2luouAOfqEg58i9SU1fDUy2eCIbE",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/134Xagt0z1VY5_hJ2luouAOfqEg58i9SU1fDUy2eCIbE/edit?usp=drive_link"
+    },
+    {
+      "id": "free-ly-cvb",
+      "subjectId": "LY",
+      "teacher": "Thầy Chu Văn Biên",
+      "title": "LÝ THẦY CHU VĂN BIÊN - 2K8",
+      "note": "Bài giảng chuyên đề web",
+      "folderId": "1ljJtrENqO0agilZBLdU5yqH0dcLnItHk",
+      "sheetId": "1RkmPlGojkKsHwBjgaWucT14cbcsdkKiW-fDmVFafF9A",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1RkmPlGojkKsHwBjgaWucT14cbcsdkKiW-fDmVFafF9A/edit?gid=1362643882"
+    },
+    {
+      "id": "free-ly-dnh",
+      "subjectId": "LY",
+      "teacher": "Thầy Đỗ Ngọc Hà",
+      "title": "LÝ THẦY ĐỖ NGỌC HÀ - 2K8",
+      "note": "Buổi 15",
+      "folderId": "1nnCthKHr1stEMB3Sf3ziAo2TdTgij5Jr",
+      "sheetId": "16-r6qYgpGypkieTwyDMc1mV7zU1yB6HkGZrdN8hfGnQ",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/16-r6qYgpGypkieTwyDMc1mV7zU1yB6HkGZrdN8hfGnQ/edit?gid=0"
+    },
+    {
+      "id": "free-ly-ai",
+      "subjectId": "LY",
+      "teacher": "Thầy Nguyễn Đăng Ái (TDM)",
+      "title": "LÝ THẦY NGUYỄN ĐĂNG ÁI - TDM 2K8",
+      "note": "Thực chiến: KSCL Vật Lý THPT lần 02",
+      "folderId": "1pr8OSo9sZYMneat-C1Vglw1c5VRjcug2",
+      "sheetId": "1laKjSvvY_crrgu-w98Jtuij6OK-cH-2Lq5eRJRjR_AI",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1laKjSvvY_crrgu-w98Jtuij6OK-cH-2Lq5eRJRjR_AI/edit?gid=470588776"
+    },
+    {
+      "id": "free-ly-quan",
+      "subjectId": "LY",
+      "teacher": "Thầy Vũ Hoàng Quân",
+      "title": "LÝ THẦY VŨ HOÀNG QUÂN - 2K8",
+      "note": "Chuyên đề Vật Lý 12",
+      "folderId": "1kFormpL9LIHg4DLydEQrJyHUAVpKxMcr",
+      "sheetId": "1aP16GA4wBSRRn3bh5af9o1XNjPd0ZmMDTAF6DH9q9gY",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1aP16GA4wBSRRn3bh5af9o1XNjPd0ZmMDTAF6DH9q9gY/edit?gid=1082012526"
+    },
+    {
+      "id": "free-ly-ipclass",
+      "subjectId": "LY",
+      "teacher": "IP Class",
+      "title": "LÝ IP CLASS - 2K8",
+      "note": "Chủ đề 8: Luyện tập các dạng Khí Lí Tưởng",
+      "folderId": "1LTETSjELxdx0IrSSk9UXEXIDA3ihrsbr",
+      "sheetId": "1IQL2fcrjm96QNE5AdaKbigNwj_AaiuCIO0EY0ZI2qgY",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1IQL2fcrjm96QNE5AdaKbigNwj_AaiuCIO0EY0ZI2qgY/edit?gid=0"
+    },
+    {
+      "id": "free-ly-ung",
+      "subjectId": "LY",
+      "teacher": "Thầy Lê Tùng Ưng",
+      "title": "LÝ THẦY LÊ TÙNG ƯNG - Khoá Google Drive",
+      "note": "Học liệu & bài giảng lưu trữ trong thư mục Google Drive",
+      "folderId": "1pJXCpWyPf_dna_QsacyueLBBLoWYvPL4",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-hoa-trong",
+      "subjectId": "HOA",
+      "teacher": "Thầy Phạm Văn Trọng",
+      "title": "HOÁ THẦY PHẠM VĂN TRỌNG - Trọn bộ IMO",
+      "note": "Chương 5 · Update các chủ đề khác",
+      "folderId": "1hrdUQQ4jLtuOSZxUWaUVZGxvPTbyO6Y6",
+      "sheetId": "18nEod0jW8VnyoLIpS1y3e2hZDoG_9gOZT1vVp0fcL8I",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/18nEod0jW8VnyoLIpS1y3e2hZDoG_9gOZT1vVp0fcL8I/edit?gid=1058815062"
+    },
+    {
+      "id": "free-hoa-lien",
+      "subjectId": "HOA",
+      "teacher": "Cô Thân Thị Liên",
+      "title": "HOÁ CÔ THÂN THỊ LIÊN - 2K8",
+      "note": "Thi thử lần 2 Chương 1+2+3 · Ôn thi HKII lớp 11",
+      "folderId": "1LSg2QGObJ2mf9piNiOWNqd6NKd3LCdFb",
+      "sheetId": "1aTK8CIPUdIcjBS2aO4fFgQDDQ2pwDxSYEyUN5COdiAE",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1aTK8CIPUdIcjBS2aO4fFgQDDQ2pwDxSYEyUN5COdiAE/edit?usp=sharing"
+    },
+    {
+      "id": "free-hoa-thang",
+      "subjectId": "HOA",
+      "teacher": "Thầy Phạm Thắng - TYHH",
+      "title": "HOÁ THẦY PHẠM THẮNG - TYHH 2K8",
+      "note": "Update Live T, VDC 9+, ĐGNL TYHH",
+      "folderId": "1MF60otxtqk8IexLi5Aw6Uro7A6QFRPyv",
+      "sheetId": "1GLtIqSi6UepquIePIQluR5yNVeST2ua8JFwyvpvC2BA",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1GLtIqSi6UepquIePIQluR5yNVeST2ua8JFwyvpvC2BA/edit?usp=sharing"
+    },
+    {
+      "id": "free-hoa-phong",
+      "subjectId": "HOA",
+      "teacher": "Thầy Nguyễn Anh Phong",
+      "title": "HOÁ THẦY NGUYỄN ANH PHONG - NAP 2K8",
+      "note": "Buổi 80: Chữa BTRL 21.2",
+      "folderId": "1rFvv8A1IAUg5RmxaHLEEHxZybtp7D6s8",
+      "sheetId": "1Vl5i9xLvDWxxI8r1uHEMWB-n03VmBd1ohObxbMQUIAE",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1Vl5i9xLvDWxxI8r1uHEMWB-n03VmBd1ohObxbMQUIAE/edit?usp=sharing"
+    },
+    {
+      "id": "free-hoa-lam",
+      "subjectId": "HOA",
+      "teacher": "Lâm Đi Dạy Hoá",
+      "title": "HOÁ LÂM ĐI DẠY HOÁ - Khoá Google Drive",
+      "note": "Học liệu & chuyên đề Hoá học lưu trữ trong thư mục Drive",
+      "folderId": "1avgOro79AUwvKpCKrRHQLva6hgwxxqmB",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-sinh-nghe",
+      "subjectId": "SINH",
+      "teacher": "Thầy Phan Khắc Nghệ",
+      "title": "SINH THẦY PHAN KHẮC NGHỆ - Khoá Livestream 2K8",
+      "note": "Buổi 15: Học thuyết di truyền Mendel",
+      "folderId": "1R1ArfARshg4zmeccfvvwvL8UNRzKA5pz",
+      "sheetId": "13YDhifoRYDIvaCLpUxO1Ap4BI58mJfU__tqrrTyTJeQ",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/13YDhifoRYDIvaCLpUxO1Ap4BI58mJfU__tqrrTyTJeQ/edit?gid=827831580"
+    },
+    {
+      "id": "free-sinh-kien",
+      "subjectId": "SINH",
+      "teacher": "Thầy Trương Công Kiên",
+      "title": "SINH THẦY TRƯƠNG CÔNG KIÊN - 2K8",
+      "note": "Chương 6 · Đã cập nhật bài mới",
+      "folderId": "1J2uWOuD9mwdsxpcm-s79CXT5CPn9YVZh",
+      "sheetId": "1_fhrdL86xoHs5y8UIJ-1nDm09L19EXQqyTH0hwc2qI0",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1_fhrdL86xoHs5y8UIJ-1nDm09L19EXQqyTH0hwc2qI0/edit?usp=sharing"
+    },
+    {
+      "id": "free-anh-vmp",
+      "subjectId": "ANH",
+      "teacher": "Cô Vũ Mai Phương",
+      "title": "TIẾNG ANH CÔ VŨ MAI PHƯƠNG - Pro3M · Pro3M Plus · VIP 90",
+      "note": "Update Ngữ pháp, Từ vựng, OL & Plus 1 (Thư mục Drive)",
+      "folderId": "1xAfziZsmNuPtN0ILwuRryuvXjo_an1cf",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-anh-tranganh",
+      "subjectId": "ANH",
+      "teacher": "Cô Trang Anh",
+      "title": "TIẾNG ANH CÔ TRANG ANH - Trọn bộ A - Z 2K8",
+      "note": "Đã update Ngữ pháp và Từ vựng (Thư mục Drive)",
+      "folderId": "1LKlzmH-YHZvD2WJoY8jhTMFo01yJ2Xis",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-anh-lieu",
+      "subjectId": "ANH",
+      "teacher": "Cô Phạm Liễu - Mapstudy",
+      "title": "TIẾNG ANH CÔ PHẠM LIỄU - Trọn bộ IMO 2K8",
+      "note": "Hoàn thành Live T, update Live E",
+      "folderId": "18anxI_neMJltQalvPKbQQJkTpxbofOfd",
+      "sheetId": "1DjLv9ePChhPXBMk-_pDvCH0hPrj-xFqSgOOZjH5BWoc",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1DjLv9ePChhPXBMk-_pDvCH0hPrj-xFqSgOOZjH5BWoc/edit?gid=1549034686"
+    },
+    {
+      "id": "free-anh-hocdelamgie",
+      "subjectId": "ANH",
+      "teacher": "Học Đề Làm Giề",
+      "title": "TIẾNG ANH - HỌC ĐỀ LÀM GIỀ",
+      "note": "Kho luyện đề & tài liệu Tiếng Anh trên Drive",
+      "folderId": "1plnA_e4w2PSifYu7WaFkaOzCboUXSqHz",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-van-suongmai",
+      "subjectId": "VAN",
+      "teacher": "Cô Sương Mai",
+      "title": "NGỮ VĂN CÔ SƯƠNG MAI - QANDA 2K8",
+      "note": "Kỹ năng chung Đọc hiểu · Bài giảng & tài liệu",
+      "folderId": "1PSOxOvAoG2_VM14781nxRpfnKeVJdtA6",
+      "sheetId": "15lPCn5oDrEoexgIzK4pOTbMXQRdUXTbpPadcwnR58gg",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/15lPCn5oDrEoexgIzK4pOTbMXQRdUXTbpPadcwnR58gg/edit?gid=0"
+    },
+    {
+      "id": "free-van-linh",
+      "subjectId": "VAN",
+      "teacher": "Chị Linh - Thưởng Thức Sách",
+      "title": "NGỮ VĂN CHỊ LINH - THƯỞNG THỨC SÁCH TTS 2K8",
+      "note": "Buổi 7 · Chuyên đề Văn học & Nghị luận",
+      "folderId": "16EJj2EHgbgVfoQQ8tHAXo0O7EvEtJ47z",
+      "sheetId": "1n1AgtkbHVBT9wYviswGpCpa92MuaAqjXAlFluJ70S1w",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1n1AgtkbHVBT9wYviswGpCpa92MuaAqjXAlFluJ70S1w/edit?gid=0"
+    },
+    {
+      "id": "free-van-nhat",
+      "subjectId": "VAN",
+      "teacher": "Thầy Phạm Minh Nhật",
+      "title": "NGỮ VĂN THẦY PHẠM MINH NHẬT - MCLASS 2K8",
+      "note": "Thư mục bài giảng & tài liệu Google Drive",
+      "folderId": "1o6NVe_6PhMaaF_9iOKlc884A7PCtQPiT",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-van-duong",
+      "subjectId": "VAN",
+      "teacher": "Cô Trần Thuỳ Dương",
+      "title": "NGỮ VĂN CÔ TRẦN THUỲ DƯƠNG - 2K8",
+      "note": "Thư mục bài giảng & tài liệu Google Drive",
+      "folderId": "1Xtj8uWSVRHbWgahWQE2UAqZiI142wI7n",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-van-hocmai",
+      "subjectId": "VAN",
+      "teacher": "HOCMAI Ngữ Văn",
+      "title": "NGỮ VĂN HOCMAI - Trọn bộ 2K8",
+      "note": "Full chuyên đề Ngữ Văn (Thư mục Drive)",
+      "folderId": "18ePauZ-jujk37kQNm6kzMkOha_-ee2JX",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-su-sen",
+      "subjectId": "SU",
+      "teacher": "Cô Nguyễn Hương Sen",
+      "title": "LỊCH SỬ CÔ NGUYỄN HƯƠNG SEN - MCLASS 2K8",
+      "note": "Đã update bài mới",
+      "folderId": "1bwjuS67P1j-cP7ovG50j_HcPXlmrTRC_",
+      "sheetId": "1Cm619mNCSAsSZ9fRMe4H8T-75MR5YgQ699EqBxTrNes",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1Cm619mNCSAsSZ9fRMe4H8T-75MR5YgQ699EqBxTrNes/edit?gid=0"
+    },
+    {
+      "id": "free-su-huong",
+      "subjectId": "SU",
+      "teacher": "Cô Ngô Thị Lan Hương",
+      "title": "LỊCH SỬ CÔ NGÔ THỊ LAN HƯƠNG - ATSCHOOL 2K8",
+      "note": "Thư mục bài giảng & tài liệu Google Drive",
+      "folderId": "1W1uDkJLSLkZY1bfi-LumxTf79_M1Qan9",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-dia-tung",
+      "subjectId": "DIA",
+      "teacher": "Thầy Đàm Thanh Tùng",
+      "title": "ĐỊA LÍ THẦY ĐÀM THANH TÙNG - ATSCHOOL 2K8",
+      "note": "Khoá A1: Tổng ôn chuyên sâu",
+      "folderId": "1JiMxxjwcuuvg1WIEznjb2dawaz1ytOQ7",
+      "sheetId": "1Oh5VU-hAvvqKoOoGGZhBmXO459uzGogAwKVNCdsPhpI",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1Oh5VU-hAvvqKoOoGGZhBmXO459uzGogAwKVNCdsPhpI/edit?gid=0"
+    },
+    {
+      "id": "free-dia-tai",
+      "subjectId": "DIA",
+      "teacher": "Thầy Tài",
+      "title": "ĐỊA LÍ THẦY TÀI - 2K8",
+      "note": "Khoá học lấy trọn điểm câu trả lời ngắn",
+      "folderId": "1ecBYapXZaq02FOMuwx1XBAVLoKK5nEkx",
+      "sheetId": "1c6EnxTFqHJdlGqRPBNUO-iDyodBI8B4nVEnzooosge0",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1c6EnxTFqHJdlGqRPBNUO-iDyodBI8B4nVEnzooosge0/edit?gid=0"
+    },
+    {
+      "id": "free-dia-maianh",
+      "subjectId": "DIA",
+      "teacher": "Cô Mai Anh",
+      "title": "ĐỊA LÍ CÔ MAI ANH - 2K8",
+      "note": "Khoá L1: Chuyên sâu toàn diện",
+      "folderId": "1AyHuV_v5zFYB7nsjY0-lLsxi0DDzdIxF",
+      "sheetId": "12xHjhqCzyKv0AGUrNQlAe0A0nQhgQckzTie0qVV9PyE",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/12xHjhqCzyKv0AGUrNQlAe0A0nQhgQckzTie0qVV9PyE/edit?usp=sharing"
+    },
+    {
+      "id": "free-dgnl-vact-hocmai",
+      "subjectId": "DGNL",
+      "teacher": "HOCMAI (V-ACT TP.HCM)",
+      "title": "ĐGNL ĐHQG TP.HCM (V-ACT) - HOCMAI 2K8",
+      "note": "Đã update lộ trình & bài giảng",
+      "folderId": "15_yj-MwcBoPlRVPEh0MuFMCHR9ajcsjW",
+      "sheetId": "1bt6-czy3zuqqmHW5kWcWKkkH_tBjAN7T5uBeLm5WWQw",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1bt6-czy3zuqqmHW5kWcWKkkH_tBjAN7T5uBeLm5WWQw/edit?usp=sharing"
+    },
+    {
+      "id": "free-dgnl-vact-empire",
+      "subjectId": "DGNL",
+      "teacher": "Empire Team (V-ACT TP.HCM)",
+      "title": "ĐGNL ĐHQG TP.HCM (V-ACT) - EMPIRE TEAM 2K8",
+      "note": "Luyện thi V-ACT XPS",
+      "folderId": "1Ra3bI8y-4XI5y12FSjjQHqcuB8_swSLT",
+      "sheetId": "116mmpwzSC-pGQ59E5kb5Rs9qeflJC5ve3DjqE8_f-7c",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/116mmpwzSC-pGQ59E5kb5Rs9qeflJC5ve3DjqE8_f-7c/edit?gid=559511496"
+    },
+    {
+      "id": "free-dgnl-vact-map",
+      "subjectId": "DGNL",
+      "teacher": "Mapstudy (V-ACT TP.HCM)",
+      "title": "ĐGNL ĐHQG TP.HCM (V-ACT) - MAPSTUDY 2K8",
+      "note": "Đã update trọn bộ",
+      "folderId": "1RHVI8iiKomzOicTmy9lkXMqlIloy0IbX",
+      "sheetId": "14BWRRE888rZ2XIIxSCeEcDwNMx0hlAhQ_U8spwWeLMg",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/14BWRRE888rZ2XIIxSCeEcDwNMx0hlAhQ_U8spwWeLMg/edit?gid=0"
+    },
+    {
+      "id": "free-dgnl-vact-cong",
+      "subjectId": "DGNL",
+      "teacher": "Thầy Bùi Văn Công (V-ACT)",
+      "title": "ĐGNL ĐHQG TP.HCM (V-ACT) - THẦY BÙI VĂN CÔNG 2K8",
+      "note": "Thư mục bài giảng & tài liệu Google Drive",
+      "folderId": "1Z5iB7EqIwi6M_qnA8ogxvV5jrQIPnDOH",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-dgnl-hsa-vnes",
+      "subjectId": "DGNL",
+      "teacher": "VNES (HSA Hà Nội)",
+      "title": "ĐGNL ĐHQG HÀ NỘI (HSA) - VNES 2K8",
+      "note": "Đã update",
+      "folderId": "1JvZ8FkBdE0VVBVtwzWZ5b_Lgx6aHK38v",
+      "sheetId": "1O3EGRQ9JP_W_RrdXi37WD8YvWatJf5ecsbViHShMwP0",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1O3EGRQ9JP_W_RrdXi37WD8YvWatJf5ecsbViHShMwP0/edit?gid=0"
+    },
+    {
+      "id": "free-dgnl-hsa-map",
+      "subjectId": "DGNL",
+      "teacher": "Mapstudy (HSA Hà Nội)",
+      "title": "ĐGNL ĐHQG HÀ NỘI (HSA) - MAPSTUDY 2K8",
+      "note": "Tổng hợp HSA Mapstudy 2K8",
+      "folderId": "18u2aaUIRUUu3dkwxxLHA3V4RcggTWBbk",
+      "sheetId": "1SVxIcpm7j9hI8PNkq1x2AZBAhbzRXPy1leQ5fLB4izY",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1SVxIcpm7j9hI8PNkq1x2AZBAhbzRXPy1leQ5fLB4izY/edit?gid=0"
+    },
+    {
+      "id": "free-dgnl-hsa-edu",
+      "subjectId": "DGNL",
+      "teacher": "HSA EDU (HSA Hà Nội)",
+      "title": "ĐGNL ĐHQG HÀ NỘI (HSA) - HSA EDU 2K8",
+      "note": "Giai đoạn 1: Phong toả kiến thức",
+      "folderId": "1VyGZxRvRgyXXa8KtTzUFwlkbHUiNoYz-",
+      "sheetId": "1b3C-slFtVyT8V2ZFUAvFD6lj-r8FxdKB1o-OS-XU-Xg",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1b3C-slFtVyT8V2ZFUAvFD6lj-r8FxdKB1o-OS-XU-Xg/edit?usp=sharing"
+    },
+    {
+      "id": "free-dgnl-hsa-hocmai",
+      "subjectId": "DGNL",
+      "teacher": "HOCMAI (HSA Hà Nội)",
+      "title": "ĐGNL ĐHQG HÀ NỘI (HSA) - HOCMAI 2K8",
+      "note": "Thư mục bài giảng & đề luyện HSA trên Drive",
+      "folderId": "1aTrDdA-JpzI_3Z-qK3yVS7g5dZRwZjts",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-dgnl-hsa-empire",
+      "subjectId": "DGNL",
+      "teacher": "Empire Team (HSA Hà Nội)",
+      "title": "ĐGNL ĐHQG HÀ NỘI (HSA) - EMPIRE TEAM 2K8",
+      "note": "Thư mục luyện thi HSA Empire Team",
+      "folderId": "14pFLWlqw4StSg3QOsPXbsd4u41nzK_Bn",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-dgnl-spt",
+      "subjectId": "DGNL",
+      "teacher": "V-ACT & HSA EDU (ĐGNL Sư Phạm)",
+      "title": "LUYỆN THI ĐGNL SƯ PHẠM (SPT HN1 & H-SCA TP.HCM)",
+      "note": "Lộ trình & bộ đề 8 môn Toán, Văn, Anh, Lý, Hoá, Sinh, Sử, Địa",
+      "folderId": "1B1DGZSpl1OuY6J-sD5d1CqPeL-JpdnmQ",
+      "sheetId": "1LhBTocq_zWb-shJ9SMQWXjPRPhkwFdgHueR5ctzevII",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1LhBTocq_zWb-shJ9SMQWXjPRPhkwFdgHueR5ctzevII/edit?usp=sharing"
+    },
+    {
+      "id": "free-dgtd-bmc",
+      "subjectId": "DGTD",
+      "teacher": "BMC (TSA Bách Khoa)",
+      "title": "ĐÁNH GIÁ TƯ DUY ĐHBK HÀ NỘI (TSA) - BMC 2K8",
+      "note": "Chủ đề trọng tâm Toán · Đọc hiểu · Khoa học",
+      "folderId": "1ENueuegUbHkV5NUMpuleAbcfAR5ajOwQ",
+      "sheetId": "1XwUk8NhPrVAqM16p8iwh29hCYakb1k9P1YC51X6ePgk",
+      "sheetUrl": "https://docs.google.com/spreadsheets/d/1XwUk8NhPrVAqM16p8iwh29hCYakb1k9P1YC51X6ePgk/edit?usp=drive_web"
+    },
+    {
+      "id": "free-dgtd-hocmai",
+      "subjectId": "DGTD",
+      "teacher": "HOCMAI (TSA Bách Khoa)",
+      "title": "ĐÁNH GIÁ TƯ DUY ĐHBK HÀ NỘI (TSA) - HOCMAI 2K8",
+      "note": "Thư mục bài giảng & đề luyện TSA",
+      "folderId": "1aZSMJeAX9qkEA3mbUgXH5KLu15r7a2Ee",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-dgtd-ilp",
+      "subjectId": "DGTD",
+      "teacher": "ILP (TSA Bách Khoa)",
+      "title": "ĐÁNH GIÁ TƯ DUY ĐHBK HÀ NỘI (TSA) - ILP 2K8",
+      "note": "Thư mục bài giảng & đề luyện TSA",
+      "folderId": "1TmOfBYCrUWTEmoMc0bDWCVi6LnkSmEJc",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-dgtd-hsaedu",
+      "subjectId": "DGTD",
+      "teacher": "HSA EDU (TSA Bách Khoa)",
+      "title": "ĐÁNH GIÁ TƯ DUY ĐHBK HÀ NỘI (TSA) - HSA EDU 2K8",
+      "note": "Thư mục bài giảng & tài liệu TSA",
+      "folderId": "1ZHVGEi9z0WARnH04wx-0pfyqu-k3EAMX",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-ebook-toan",
+      "subjectId": "EBOOK",
+      "teacher": "Ebook Toán 12",
+      "title": "1. EBOOK TOÁN 12 - KHOÁ 2K8",
+      "note": "Tổng hợp sách, công thức & chuyên đề Toán 12",
+      "folderId": "1oodhohq2zDBWJTtDaUw-fyLdncoPsFb3",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-ebook-van",
+      "subjectId": "EBOOK",
+      "teacher": "Ebook Ngữ Văn 12",
+      "title": "2. EBOOK NGỮ VĂN 12 - KHOÁ 2K8",
+      "note": "Tuyển tập văn mẫu, sơ đồ tư duy & dẫn chứng",
+      "folderId": "1UQAQ8tOC_XcMvo2vIbq_c_4H6rE7T-GN",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-ebook-anh",
+      "subjectId": "EBOOK",
+      "teacher": "Ebook Tiếng Anh",
+      "title": "3. EBOOK TIẾNG ANH - KHOÁ 2K8",
+      "note": "Từ vựng, ngữ pháp, đọc hiểu & bộ đề luyện thi",
+      "folderId": "1GSEwEE7uL4hnRCHK1ycDDbLTrB0w23cO",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-ebook-ly",
+      "subjectId": "EBOOK",
+      "teacher": "Ebook Vật Lí 12",
+      "title": "4. EBOOK VẬT LÍ 12 - KHOÁ 2K8",
+      "note": "Tổng hợp sách chuyên đề & đề luyện Vật Lí",
+      "folderId": "1HuRozEBUv4t8p4xtcySEkwcFGavqoCdz",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-ebook-hoa",
+      "subjectId": "EBOOK",
+      "teacher": "Ebook Hoá Học 12",
+      "title": "5. EBOOK HOÁ HỌC 12 - KHOÁ 2K8",
+      "note": "Cẩm nang, sơ đồ phản ứng & bài tập chọn lọc",
+      "folderId": "1C3hJ_TuErBNcvhMZgIzGsb0prgePj2Fx",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-ebook-sinh",
+      "subjectId": "EBOOK",
+      "teacher": "Ebook Sinh Học 12",
+      "title": "6. EBOOK SINH HỌC 12 - KHOÁ 2K8",
+      "note": "Chuyên đề di truyền, sinh thái & đề thi thử",
+      "folderId": "1dkbJW-MB3HUsd4oJmMRMQgRwfYsqEeq1",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-ebook-su",
+      "subjectId": "EBOOK",
+      "teacher": "Ebook Lịch Sử 12",
+      "title": "7. EBOOK LỊCH SỬ 12 - KHOÁ 2K8",
+      "note": "Niên biểu sự kiện, trọng tâm câu hỏi trắc nghiệm",
+      "folderId": "1Zuv1ugeWhUbAFRfE26PjNdELvOMkEXwm",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-ebook-dia",
+      "subjectId": "EBOOK",
+      "teacher": "Ebook Địa Lí 12",
+      "title": "8. EBOOK ĐỊA LÍ 12 - KHOÁ 2K8",
+      "note": "Atlat, bảng số liệu & lý thuyết trọng tâm",
+      "folderId": "1LPudTUKBNFwcC65YsOdjHGElDTAMNie8",
+      "sheetId": null,
+      "sheetUrl": null
+    },
+    {
+      "id": "free-ebook-dgnl",
+      "subjectId": "EBOOK",
+      "teacher": "Ebook ĐGNL & ĐGTD",
+      "title": "9. EBOOK ĐÁNH GIÁ NĂNG LỰC & TƯ DUY - KHOÁ 2K8",
+      "note": "Tài liệu HSA, V-ACT, TSA & SPT tổng hợp",
+      "folderId": "1KokDw1jZB-lke4j2T3iPFOlJqt-olKoj",
+      "sheetId": null,
+      "sheetUrl": null
+    }
+  ]
+}

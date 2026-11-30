@@ -40,6 +40,7 @@ const StudyArena = lazyRetry(routeModuleLoaders.StudyArena);
 const Collaborator = lazyRetry(routeModuleLoaders.Collaborator);
 const UserProfile = lazyRetry(routeModuleLoaders.UserProfile);
 const OnlineLearning = lazyRetry(routeModuleLoaders.OnlineLearning);
+const FreeCourses = lazyRetry(routeModuleLoaders.FreeCourses);
 const Notes = lazyRetry(routeModuleLoaders.Notes);
 const CourseComboHs12 = lazyRetry(routeModuleLoaders.CourseComboHs12);
 const AuthCallback = lazyRetry(routeModuleLoaders.AuthCallback);
@@ -127,6 +128,7 @@ function App() {
                   <Route path="collaborator" element={<Collaborator />} />
                   <Route path="profile/:id" element={<UserProfile />} />
                   <Route path="hoc-online" element={<OnlineLearning />} />
+                  <Route path="khoa-hoc-free" element={<FreeCourses />} />
                   <Route path="courses/combo-dtht-hs12-2k9-chinh-phuc-dai-hoc" element={<CourseComboHs12 />} />
                   <Route path="notes" element={<Notes />} />
                 </Route>

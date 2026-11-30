@@ -50,13 +50,13 @@ export default function SessionBar({
     ? {
         dot: 'bg-primary animate-ping',
         text: `Điểm danh Pomodoro (+10 EXP): Chọn đúng biểu tượng ${checkinPrompt.targetSymbol} (${checkinPrompt.targetLabel})`,
-        tone: 'border-primary bg-primary-soft/85 text-foreground',
+        tone: 'border-primary bg-surface-tint-primary backdrop-blur-md text-foreground',
       }
     : needsConfirm
       ? {
           dot: 'bg-accent',
           text: pauseMessage,
-          tone: 'border-gold bg-gold-soft/75 text-gold-dark',
+          tone: 'border-gold bg-surface-tint-gold backdrop-blur-md text-gold-dark',
         }
       : isReady
         ? {
@@ -73,7 +73,7 @@ export default function SessionBar({
           : {
               dot: 'bg-jade animate-pulse',
               text: 'Đang ghi nhận phút học & EXP (chống treo máy)',
-              tone: 'border-jade-border bg-jade-soft text-foreground',
+              tone: 'border-jade-border bg-surface-tint-jade backdrop-blur-md text-foreground',
             };
 
   return (
@@ -120,7 +120,7 @@ export default function SessionBar({
                 onClick={() => onSubmitCheckin?.(opt.symbol)}
                 title={`Chọn ${opt.label}`}
                 aria-label={`Chọn biểu tượng ${opt.label}`}
-                className="px-2.5 py-1 rounded-lg bg-surface hover:bg-primary-soft border border-border hover:border-primary text-sm font-bold transition-all cursor-pointer"
+                className="min-h-10 min-w-10 px-2.5 py-1.5 rounded-lg bg-surface hover:bg-primary-soft border border-border hover:border-primary text-sm font-bold transition-all cursor-pointer"
               >
                 {opt.symbol}
               </button>

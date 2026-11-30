@@ -307,6 +307,16 @@ export default function CourseComboHs12() {
                   </span>
                   <span>Xem tài liệu miễn phí</span>
                 </Link>
+
+                <Link
+                  to="/khoa-hoc-free"
+                  className="btn-arena btn-arena-secondary"
+                >
+                  <span className="material-symbols-outlined text-lg text-jade" aria-hidden="true">
+                    school
+                  </span>
+                  <span>Khoá học Free</span>
+                </Link>
               </div>
             </div>
 

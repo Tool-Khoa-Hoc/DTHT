@@ -180,6 +180,15 @@ export default function Profile() {
     };
   }, [fetchProfileDashboard]);
 
+  useEffect(() => {
+    if (!isRankModalOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsRankModalOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isRankModalOpen]);
+
   // Populate edit form whenever user opens Edit mode
   const handleOpenEdit = () => {
     setFormState({
@@ -436,7 +445,7 @@ export default function Profile() {
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isUploadingAvatar}
                   title="Tải ảnh đại diện mới"
-                  className="absolute inset-0 rounded-full bg-foreground/55 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white transition-opacity cursor-pointer"
+                  className="absolute inset-0 rounded-full bg-black/60 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white transition-opacity cursor-pointer"
                 >
                   {isUploadingAvatar ? (
                     <span className="material-symbols-outlined animate-spin" aria-hidden="true">
@@ -456,7 +465,7 @@ export default function Profile() {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   aria-label="Đổi ảnh đại diện"
-                  className="sm:hidden absolute bottom-0 right-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center shadow-md border-2 border-surface cursor-pointer"
+                  className="sm:hidden absolute bottom-0 right-0 w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md border-2 border-surface cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-sm" aria-hidden="true">
                     photo_camera
@@ -493,7 +502,7 @@ export default function Profile() {
                     </span>
 
                     {profile?.role === 'admin' && (
-                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary text-primary-foreground">
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary text-on-primary">
                         Quản trị viên
                       </span>
                     )}
@@ -560,7 +569,7 @@ export default function Profile() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="btn-arena btn-arena-sm bg-primary-soft text-primary border border-primary/30 hover:bg-primary hover:text-primary-foreground transition-colors cursor-pointer"
+                className="btn-arena btn-arena-sm bg-primary-soft text-primary border border-primary/30 hover:bg-primary hover:text-on-primary transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-base" aria-hidden="true">
                   logout
@@ -1205,11 +1214,13 @@ export default function Profile() {
       {/* RANK GUIDE MODAL */}
       {isRankModalOpen && (
         <div
-          className="fixed inset-0 z-50 bg-foreground/45 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-black/55 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setIsRankModalOpen(false)}
         >
           <div
-            className="imperial-frame w-full max-w-lg overflow-hidden"
+            role="dialog"
+            aria-modal="true"
+            className="imperial-frame w-full max-w-lg max-h-[90dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-paper">
@@ -1259,7 +1270,7 @@ export default function Profile() {
                             {tier.name}
                           </h4>
                           {isCurrent && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary text-primary-foreground">
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary text-on-primary">
                               Hiện tại
                             </span>
                           )}

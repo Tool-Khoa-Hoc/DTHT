@@ -8,7 +8,6 @@ import { preloadRouteModule } from '../lib/routeModules';
 import { getDocumentKindMeta } from '../lib/documents';
 import { sanitizeExternalUrl } from '../utils/urlSecurity';
 import Avatar from '../components/Avatar';
-import WelcomeModal from '../components/WelcomeModal';
 import SectionHeading from '../components/ui/SectionHeading';
 import RankSeal from '../components/ui/RankSeal';
 import ProgressBar from '../components/ui/ProgressBar';
@@ -221,7 +220,6 @@ export default function Home() {
 
   return (
     <div className="min-h-full bg-background text-foreground font-sans selection:bg-primary/15 selection:text-primary">
-      <WelcomeModal />
 
       {/* ═══════════════ 1. HERO — KHOA TRƯỜNG SÁNG ═══════════════ */}
       <section className="relative overflow-hidden border-b border-border bg-paper">
@@ -282,6 +280,18 @@ export default function Home() {
                       cast_for_education
                     </span>
                     <span>Kho Học Online</span>
+                  </Link>
+
+                  <Link
+                    to="/khoa-hoc-free"
+                    onMouseEnter={() => preloadRouteModule('FreeCourses')}
+                    onFocus={() => preloadRouteModule('FreeCourses')}
+                    className="btn-arena btn-arena-secondary"
+                  >
+                    <span className="material-symbols-outlined text-xl text-jade" aria-hidden="true">
+                      school
+                    </span>
+                    <span>Khoá học Free</span>
                   </Link>
 
                   <Link
@@ -753,14 +763,25 @@ export default function Home() {
                             </span>
                           )}
                           {totalExpVal > 0 && (
-                            <span className="text-[10px] font-bold px-1.5 py-0.2 rounded bg-surface-alt text-secondary-text border border-border tabular">
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-surface-alt text-secondary-text border border-border tabular">
                               Lv.{sLv.level}
                             </span>
                           )}
                         </div>
                         <p className="text-[11px] text-muted-foreground truncate">
                           {scholar.university || 'Sĩ tử THPTQG 2027'}
-                          {scholar.study_streak > 0 ? ` · 🔥${scholar.study_streak} ngày` : ''}
+                          {scholar.study_streak > 0 && (
+                            <span className="inline-flex items-center gap-0.5 ml-1 align-middle">
+                              <span aria-hidden="true">·</span>
+                              <span
+                                className="material-symbols-outlined text-[13px] text-accent align-middle"
+                                aria-hidden="true"
+                              >
+                                local_fire_department
+                              </span>
+                              <span className="tabular">{scholar.study_streak} ngày</span>
+                            </span>
+                          )}
                         </p>
                       </div>
                     </div>

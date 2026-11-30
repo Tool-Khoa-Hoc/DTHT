@@ -310,6 +310,20 @@ export default function Roadmap() {
     };
   }, [fetchMilestones, mode]);
 
+  useEffect(() => {
+    if (!isEditModalOpen && !isSettingsOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key !== 'Escape') return;
+      if (isEditModalOpen && !isSubmitting) {
+        setIsEditModalOpen(false);
+      } else if (isSettingsOpen && !isSavingSettings) {
+        setIsSettingsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isEditModalOpen, isSettingsOpen, isSubmitting, isSavingSettings]);
+
   const handleSwitchMode = async (nextMode) => {
     if (nextMode === mode) return;
     setHasManualMode(true);
@@ -999,7 +1013,7 @@ export default function Roadmap() {
                             onClick={() => handleMoveMilestone(index, 'up')}
                             aria-label="Chuyển lên trên"
                             title="Chuyển lên trên"
-                            className="w-9 h-9 rounded-lg bg-surface-alt border border-border text-secondary-text hover:text-foreground hover:border-border-strong disabled:opacity-40 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+                            className="w-10 h-10 rounded-lg bg-surface-alt border border-border text-secondary-text hover:text-foreground hover:border-border-strong disabled:opacity-40 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
                           >
                             <span
                               className="material-symbols-outlined text-[18px]"
@@ -1014,7 +1028,7 @@ export default function Roadmap() {
                             onClick={() => handleMoveMilestone(index, 'down')}
                             aria-label="Chuyển xuống dưới"
                             title="Chuyển xuống dưới"
-                            className="w-9 h-9 rounded-lg bg-surface-alt border border-border text-secondary-text hover:text-foreground hover:border-border-strong disabled:opacity-40 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+                            className="w-10 h-10 rounded-lg bg-surface-alt border border-border text-secondary-text hover:text-foreground hover:border-border-strong disabled:opacity-40 flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
                           >
                             <span
                               className="material-symbols-outlined text-[18px]"
@@ -1028,7 +1042,7 @@ export default function Roadmap() {
                             onClick={() => openEditModal(m)}
                             aria-label={`Chỉnh sửa ${m.title}`}
                             title="Chỉnh sửa"
-                            className="w-9 h-9 rounded-lg bg-surface-alt border border-border text-secondary-text hover:text-primary hover:border-primary/40 flex items-center justify-center cursor-pointer"
+                            className="w-10 h-10 rounded-lg bg-surface-alt border border-border text-secondary-text hover:text-primary hover:border-primary/40 flex items-center justify-center cursor-pointer"
                           >
                             <span
                               className="material-symbols-outlined text-[18px]"
@@ -1044,7 +1058,7 @@ export default function Roadmap() {
                             }
                             aria-label={`Xoá ${m.title}`}
                             title="Xoá cột mốc"
-                            className="w-9 h-9 rounded-lg bg-surface-alt border border-border text-secondary-text hover:text-primary hover:border-primary/40 flex items-center justify-center cursor-pointer"
+                            className="w-10 h-10 rounded-lg bg-surface-alt border border-border text-secondary-text hover:text-primary hover:border-primary/40 flex items-center justify-center cursor-pointer"
                           >
                             <span
                               className="material-symbols-outlined text-[18px]"
@@ -1160,11 +1174,15 @@ export default function Roadmap() {
       {/* Modal Thêm / Sửa Cột Mốc */}
       {isEditModalOpen && (
         <div
-          className="fixed inset-0 z-[100] bg-foreground/50 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setIsEditModalOpen(false)}
+          className="fixed inset-0 z-[100] bg-black/55 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => {
+            if (!isSubmitting) setIsEditModalOpen(false);
+          }}
         >
           <div
-            className="imperial-frame w-full max-w-md p-6"
+            role="dialog"
+            aria-modal="true"
+            className="imperial-frame w-full max-w-md max-h-[90dvh] overflow-y-auto p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">
@@ -1315,11 +1333,15 @@ export default function Roadmap() {
       {/* Modal Cài đặt Mục tiêu Chiến lược */}
       {isSettingsOpen && (
         <div
-          className="fixed inset-0 z-[100] bg-foreground/50 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setIsSettingsOpen(false)}
+          className="fixed inset-0 z-[100] bg-black/55 dark:bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => {
+            if (!isSavingSettings) setIsSettingsOpen(false);
+          }}
         >
           <div
-            className="imperial-frame w-full max-w-md p-6"
+            role="dialog"
+            aria-modal="true"
+            className="imperial-frame w-full max-w-md max-h-[90dvh] overflow-y-auto p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-4">

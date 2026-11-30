@@ -319,7 +319,7 @@ export default function UserProfile() {
                   </span>
 
                   {scholar.role === 'admin' && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary text-primary-foreground">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary text-on-primary">
                       Quản trị viên
                     </span>
                   )}

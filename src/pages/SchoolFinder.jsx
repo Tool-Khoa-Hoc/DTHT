@@ -17,6 +17,7 @@ import { regionOfSchool, REGION_LABELS } from '../lib/admission/schools';
 import { bcaCombinedScore, integrated100Score } from '../lib/admission/formulas';
 import { migrateLegacyScores, getScore } from '../lib/admission/scores';
 import { loadCutoffs, clearCutoffCache, groupHistories } from '../lib/admission/cutoffs';
+import AdScripts from '../components/AdScripts';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -74,7 +75,7 @@ const BAND_STYLE = {
   likely: { textClass: 'text-secondary', boxClass: 'border-secondary/35 bg-secondary/8' },
   borderline: { textClass: 'text-accent', boxClass: 'border-accent/35 bg-accent/8' },
   reach: { textClass: 'text-primary', boxClass: 'border-primary/35 bg-primary/8' },
-  far: { textClass: 'text-danger', boxClass: 'border-danger/35 bg-danger/8' },
+  far: { textClass: 'text-destructive', boxClass: 'border-destructive/35 bg-destructive/10' },
 };
 
 // ---------------------------------------------------------------------------
@@ -317,7 +318,7 @@ function Sparkline({ history }) {
   if (!points) return null;
   if (points.single) {
     return (
-      <span className="text-xs text-text-secondary">
+      <span className="text-xs text-secondary-text">
         Chỉ có dữ liệu 1 năm ({points.single.year}: <span className="tabular font-semibold">{fmt(points.single.cutoff)}</span>)
       </span>
     );
@@ -348,7 +349,7 @@ function ProgramCard({ group, built, inWishlist, onToggleWish, onGoScores }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="font-display font-bold text-base leading-snug text-foreground">{group.majorName}</p>
-          <p className="text-sm text-text-secondary mt-0.5">{group.schoolName}</p>
+          <p className="text-sm text-secondary-text mt-0.5">{group.schoolName}</p>
         </div>
         <span className="material-symbols-outlined text-muted no-shrink" aria-hidden="true">apartment</span>
       </div>
@@ -362,7 +363,7 @@ function ProgramCard({ group, built, inWishlist, onToggleWish, onGoScores }) {
 
       <div className="flex items-center gap-3 flex-wrap">
         <Sparkline history={group.history} />
-        <p className="text-xs text-text-secondary">
+        <p className="text-xs text-secondary-text">
           {[...group.history]
             .sort((a, b) => a.year - b.year)
             .map((h) => `${h.year}: ${fmt(h.cutoff)}`)
@@ -371,14 +372,14 @@ function ProgramCard({ group, built, inWishlist, onToggleWish, onGoScores }) {
       </div>
 
       <p className="text-sm text-foreground">
-        <span className="text-text-secondary">Điểm chuẩn {latest.year}: </span>
+        <span className="text-secondary-text">Điểm chuẩn {latest.year}: </span>
         <span className="tabular font-bold">{fmt(latest.cutoff)}</span>
-        <span className="text-text-secondary"> / {group.scale}</span>
+        <span className="text-secondary-text"> / {group.scale}</span>
         {built.forecastNative != null && (
           <>
-            <span className="text-text-secondary"> · Dự báo năm tới ≈ </span>
+            <span className="text-secondary-text"> · Dự báo năm tới ≈ </span>
             <span className="tabular font-bold">{fmt(built.forecastNative)}</span>
-            {estimate && <span className="text-text-secondary"> ± {fmt(estimate.sigma * ((group.scale || 30) / 30))}</span>}
+            {estimate && <span className="text-secondary-text"> ± {fmt(estimate.sigma * ((group.scale || 30) / 30))}</span>}
           </>
         )}
       </p>
@@ -392,15 +393,15 @@ function ProgramCard({ group, built, inWishlist, onToggleWish, onGoScores }) {
             {estimate.showPercent ? (
               <span className="tabular text-sm font-bold text-foreground">
                 {estimate.probabilityRounded}% khả năng
-                <span className="text-text-secondary font-medium">
+                <span className="text-secondary-text font-medium">
                   {' '}(khoảng {Math.round(estimate.pLow * 100)}–{Math.round(estimate.pHigh * 100)}%)
                 </span>
               </span>
             ) : (
-              <span className="text-xs text-text-secondary">Độ tin cậy thấp — chỉ hiện mức đánh giá, chưa hiện %</span>
+              <span className="text-xs text-secondary-text">Độ tin cậy thấp — chỉ hiện mức đánh giá, chưa hiện %</span>
             )}
           </div>
-          <p className="text-xs text-text-secondary">
+          <p className="text-xs text-secondary-text">
             Điểm của bạn {built.viaMethod !== group.method ? `(quy đổi từ ${getExam(built.viaMethod).label}) ` : ''}
             {built.marginNative >= 0 ? 'cao hơn' : 'thấp hơn'} dự báo{' '}
             <span className="tabular font-bold text-foreground">{fmt(Math.abs(built.marginNative))} điểm</span>
@@ -414,7 +415,7 @@ function ProgramCard({ group, built, inWishlist, onToggleWish, onGoScores }) {
         </div>
       ) : (
         <div className="rounded-xl px-3 py-2.5 border border-border bg-surface-alt">
-          <p className="text-xs text-text-secondary flex items-start gap-2">
+          <p className="text-xs text-secondary-text flex items-start gap-2">
             <span className="material-symbols-outlined text-base text-accent no-shrink" aria-hidden="true">info</span>
             <span>{built.reason || 'Chưa đủ dữ liệu để ước tính cho ngành này.'}</span>
           </p>
@@ -427,7 +428,7 @@ function ProgramCard({ group, built, inWishlist, onToggleWish, onGoScores }) {
           {latestSource?.url && (
             <>
               {' '}· Nguồn:{' '}
-              <a href={latestSource.url} target="_blank" rel="noreferrer" className="underline text-text-secondary hover:text-primary">
+              <a href={latestSource.url} target="_blank" rel="noopener noreferrer" className="underline text-secondary-text hover:text-primary">
                 {(() => { try { return new URL(latestSource.url).hostname; } catch { return 'nguồn dữ liệu'; } })()}
               </a>
             </>
@@ -435,12 +436,13 @@ function ProgramCard({ group, built, inWishlist, onToggleWish, onGoScores }) {
         </p>
         <div className="flex gap-2">
           {!estimate && built.reason && built.reason.startsWith('Bạn chưa nhập') && (
-            <button onClick={onGoScores} className="btn-arena btn-arena-sm btn-arena-ghost cursor-pointer">
+            <button type="button" onClick={onGoScores} className="btn-arena btn-arena-sm btn-arena-ghost cursor-pointer">
               <span className="material-symbols-outlined text-base" aria-hidden="true">edit_note</span>
               Nhập điểm
             </button>
           )}
           <button
+            type="button"
             onClick={onToggleWish}
             aria-pressed={inWishlist}
             className={`btn-arena btn-arena-sm cursor-pointer ${inWishlist ? 'btn-arena-jade' : 'btn-arena-ghost'}`}
@@ -720,19 +722,21 @@ export default function SchoolFinder() {
       <header className="sticky top-0 z-20 backdrop-blur-md bg-surface/95 border-b border-border">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-3">
           <button
+            type="button"
             onClick={() => navigate(-1)}
             aria-label="Quay lại"
-            className="w-11 h-11 no-shrink rounded-full bg-surface-alt border border-border flex items-center justify-center hover:bg-surface-hover text-foreground transition-colors cursor-pointer"
+            className="w-11 h-11 no-shrink rounded-full bg-surface-alt border border-border flex items-center justify-center hover:bg-surface-alt text-foreground transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined" aria-hidden="true">arrow_back_ios_new</span>
           </button>
           <div className="flex-1 min-w-0">
             <h1 className="font-display font-bold text-xl leading-tight text-foreground">Tìm trường phù hợp</h1>
-            <p className="text-xs text-text-secondary">
+            <p className="text-xs text-secondary-text">
               Ước tính khả năng theo điểm chuẩn {data?.meta?.base_year || 'các năm gần nhất'} và các năm trước
             </p>
           </div>
           <button
+            type="button"
             onClick={() => setShowWishlist((s) => !s)}
             aria-expanded={showWishlist}
             className="btn-arena btn-arena-sm btn-arena-ghost cursor-pointer no-shrink"
@@ -747,7 +751,7 @@ export default function SchoolFinder() {
         {/* Disclaimer bắt buộc (ALGORITHM §5.3) */}
         <div className="arena-card p-4 flex gap-3 border-accent/35 bg-accent/5">
           <span className="material-symbols-outlined no-shrink text-accent" aria-hidden="true">info</span>
-          <p className="text-xs leading-relaxed text-text-secondary">{DISCLAIMER}</p>
+          <p className="text-xs leading-relaxed text-secondary-text">{DISCLAIMER}</p>
         </div>
 
         {/* Điểm HSA/V-ACT cũ không tin cậy */}
@@ -756,11 +760,11 @@ export default function SchoolFinder() {
             <span className="material-symbols-outlined no-shrink text-accent" aria-hidden="true">warning</span>
             <div className="flex-1 space-y-2">
               <p className="text-sm font-semibold text-foreground">Điểm HSA / V-ACT đã lưu trước đây cần nhập lại</p>
-              <p className="text-xs text-text-secondary leading-relaxed">
+              <p className="text-xs text-secondary-text leading-relaxed">
                 Bản cũ của trang Tính điểm từng ghi sai thang điểm hai kỳ thi này, nên điểm cũ đang được
                 cách ly và <b>không</b> dùng để ước tính. Hãy nhập lại điểm đúng kỳ thi để kết quả đáng tin.
               </p>
-              <button onClick={() => navigate('/tim-truong/diem')} className="btn-arena btn-arena-sm btn-arena-gold cursor-pointer">
+              <button type="button" onClick={() => navigate('/tim-truong/diem')} className="btn-arena btn-arena-sm btn-arena-gold cursor-pointer">
                 <span className="material-symbols-outlined text-base" aria-hidden="true">edit_note</span>
                 Nhập lại điểm
               </button>
@@ -790,7 +794,7 @@ export default function SchoolFinder() {
                   );
                 })}
               </div>
-              <button onClick={() => navigate('/tim-truong/diem')} className="btn-arena btn-arena-sm btn-arena-ghost cursor-pointer mt-3">
+              <button type="button" onClick={() => navigate('/tim-truong/diem')} className="btn-arena btn-arena-sm btn-arena-ghost cursor-pointer mt-3">
                 <span className="material-symbols-outlined text-base" aria-hidden="true">edit_note</span>
                 Cập nhật điểm
               </button>
@@ -801,11 +805,11 @@ export default function SchoolFinder() {
             <span className="material-symbols-outlined no-shrink text-accent" aria-hidden="true">info</span>
             <div className="flex-1 space-y-2">
               <p className="text-sm font-semibold text-foreground">Bạn chưa nhập điểm</p>
-              <p className="text-xs text-text-secondary">
+              <p className="text-xs text-secondary-text">
                 Nhập điểm THPT, HSA, V-ACT, TSA... để xem ước tính khả năng cho từng ngành dưới đây.
                 Chưa nhập điểm, trang chỉ hiện điểm chuẩn các năm để tham khảo.
               </p>
-              <button onClick={() => navigate('/tim-truong/diem')} className="btn-arena btn-arena-sm btn-arena-primary cursor-pointer">
+              <button type="button" onClick={() => navigate('/tim-truong/diem')} className="btn-arena btn-arena-sm btn-arena-primary cursor-pointer">
                 <span className="material-symbols-outlined text-base" aria-hidden="true">edit_note</span>
                 Nhập điểm ngay
               </button>
@@ -824,7 +828,7 @@ export default function SchoolFinder() {
                     key={w.code}
                     className={`text-xs leading-relaxed rounded-xl px-3 py-2 border flex gap-2 ${
                       w.level === 'red'
-                        ? 'border-danger/35 bg-danger/8 text-danger'
+                        ? 'border-destructive/35 bg-destructive/10 text-destructive'
                         : 'border-accent/35 bg-accent/8 text-foreground'
                     }`}
                   >
@@ -837,13 +841,13 @@ export default function SchoolFinder() {
               </div>
             )}
             {wishHealth && (
-              <p className="text-xs text-text-secondary">
+              <p className="text-xs text-secondary-text">
                 Điểm sức khoẻ danh sách: <span className="tabular font-bold text-foreground">{wishHealth.score}/100</span>
                 {' '}— phân bổ an toàn / cân nhắc / mạo hiểm hợp lý và có nguyện vọng sàn an toàn sẽ cho điểm cao.
               </p>
             )}
             {wishlist.length === 0 ? (
-              <p className="text-sm text-text-secondary">
+              <p className="text-sm text-secondary-text">
                 Chưa có nguyện vọng nào. Bấm “Lưu nguyện vọng” ở thẻ ngành bên dưới để thêm vào danh sách này.
               </p>
             ) : (
@@ -855,7 +859,7 @@ export default function SchoolFinder() {
                     </span>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold leading-snug text-foreground">{w.majorName}</p>
-                      <p className="text-[11px] text-text-secondary">
+                      <p className="text-[11px] text-secondary-text">
                         {w.schoolName} · {getExam(w.method).label}
                         {w.estimateSnapshot
                           ? ` · Lúc lưu: ${w.estimateSnapshot.bandLabel}${w.estimateSnapshot.probability != null ? ` (${Math.round(w.estimateSnapshot.probability * 20) * 5}%)` : ''}`
@@ -864,25 +868,28 @@ export default function SchoolFinder() {
                     </div>
                     <div className="flex no-shrink">
                       <button
+                        type="button"
                         onClick={() => moveWish(idx, -1)}
                         disabled={idx === 0}
                         aria-label="Đưa nguyện vọng lên trên"
-                        className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-surface-hover text-text-secondary hover:text-foreground disabled:opacity-30 cursor-pointer"
+                        className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-surface-alt text-secondary-text hover:text-foreground disabled:opacity-30 cursor-pointer"
                       >
                         <span className="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
                       </button>
                       <button
+                        type="button"
                         onClick={() => moveWish(idx, 1)}
                         disabled={idx === wishlist.length - 1}
                         aria-label="Đưa nguyện vọng xuống dưới"
-                        className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-surface-hover text-text-secondary hover:text-foreground disabled:opacity-30 cursor-pointer"
+                        className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-surface-alt text-secondary-text hover:text-foreground disabled:opacity-30 cursor-pointer"
                       >
                         <span className="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
                       </button>
                       <button
+                        type="button"
                         onClick={() => persistWishlist(wishlist.filter((x) => x.key !== w.key))}
                         aria-label="Xoá nguyện vọng"
-                        className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-danger/10 text-text-secondary hover:text-danger cursor-pointer"
+                        className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-destructive/10 text-secondary-text hover:text-destructive cursor-pointer"
                       >
                         <span className="material-symbols-outlined" aria-hidden="true">delete</span>
                       </button>
@@ -946,10 +953,10 @@ export default function SchoolFinder() {
         {/* Trạng thái tải / lỗi / kết quả */}
         {loadError ? (
           <div className="arena-card p-6 text-center space-y-3">
-            <span className="material-symbols-outlined text-4xl text-danger" aria-hidden="true">cloud_off</span>
+            <span className="material-symbols-outlined text-4xl text-destructive" aria-hidden="true">cloud_off</span>
             <p className="font-semibold text-foreground">Không tải được dữ liệu điểm chuẩn</p>
-            <p className="text-sm text-text-secondary">{loadError}</p>
-            <button onClick={handleRetry} className="btn-arena btn-arena-primary cursor-pointer">
+            <p className="text-sm text-secondary-text">{loadError}</p>
+            <button type="button" onClick={handleRetry} className="btn-arena btn-arena-primary cursor-pointer">
               <span className="material-symbols-outlined text-base" aria-hidden="true">refresh</span>
               Thử lại
             </button>
@@ -960,7 +967,7 @@ export default function SchoolFinder() {
           </div>
         ) : (
           <>
-            <p className="text-xs text-text-secondary px-1">
+            <p className="text-xs text-secondary-text px-1">
               <span className="tabular font-bold text-foreground">{filtered.length}</span> ngành có dữ liệu điểm chuẩn
               {hasAnyScore && ' · ngành có khả năng cao hơn được xếp trước'}
             </p>
@@ -968,7 +975,7 @@ export default function SchoolFinder() {
               <div className="arena-card p-8 text-center space-y-2">
                 <span className="material-symbols-outlined text-4xl text-muted" aria-hidden="true">search_off</span>
                 <p className="text-sm font-semibold text-foreground">Không tìm thấy ngành phù hợp với bộ lọc</p>
-                <p className="text-xs text-text-secondary">Thử đổi từ khoá hoặc bỏ bớt điều kiện lọc.</p>
+                <p className="text-xs text-secondary-text">Thử đổi từ khoá hoặc bỏ bớt điều kiện lọc.</p>
               </div>
             ) : (
               <div className="space-y-3 pb-4">
@@ -989,6 +996,7 @@ export default function SchoolFinder() {
                 )}
               </div>
             )}
+            <AdScripts containerClassName="pt-1 pb-2" />
             <p className="text-[11px] text-muted text-center pb-6">{DISCLAIMER}</p>
           </>
         )}
@@ -1000,12 +1008,13 @@ export default function SchoolFinder() {
 function FilterChip({ active, onClick, children }) {
   return (
     <button
+      type="button"
       onClick={onClick}
       aria-pressed={active}
       className={`arena-chip cursor-pointer min-h-[44px] px-4 transition-all active:scale-[0.98] ${
         active
           ? 'bg-primary text-white border-primary font-semibold'
-          : 'hover:bg-surface-hover'
+          : 'hover:bg-surface-alt'
       }`}
     >
       {children}
