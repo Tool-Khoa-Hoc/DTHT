@@ -28,7 +28,7 @@ export default function Admin() {
   const { user, profile, isAdmin } = useAuth();
   const { showToast } = useToast();
 
-  const [activeTab, setActiveTab] = useState('library'); // 'library' | 'users' | 'thongsoai' | 'orders'
+  const [activeTab, setActiveTab] = useState('library'); // 'library' | 'users' | 'thongsoai'
 
   // Tab 1: Library & Reports State
   const [documents, setDocuments] = useState([]);
@@ -59,12 +59,6 @@ export default function Admin() {
   const [candidates, setCandidates] = useState([]);
   const [approvedBangChuList, setApprovedBangChuList] = useState([]);
   const [loadingCandidates, setLoadingCandidates] = useState(false);
-
-  // Tab 4: Orders / VIP State
-  const [orders, setOrders] = useState([]);
-  const [loadingOrders, setLoadingOrders] = useState(false);
-  const [orderFilterStatus, setOrderFilterStatus] = useState('all');
-  const [processingOrderId, setProcessingOrderId] = useState(null);
 
   // -------------------------------------------------------------
   // TAB 1: LIBRARY & REPORTS
@@ -369,67 +363,6 @@ export default function Admin() {
     }
   };
 
-  // -------------------------------------------------------------
-  // TAB 4: ORDERS / VIP
-  // -------------------------------------------------------------
-  const fetchOrders = useCallback(async () => {
-    setLoadingOrders(true);
-    try {
-      // Select real columns from public.orders
-      let query = supabase
-        .from('orders')
-        .select(
-          'id, user_id, package_id, amount, vip_days, status, transfer_code, created_at, updated_at',
-        )
-        .order('created_at', { ascending: false });
-
-      if (orderFilterStatus !== 'all') {
-        query = query.eq('status', orderFilterStatus);
-      }
-
-      const { data, error } = await query;
-      if (error) throw error;
-      setOrders(data || []);
-    } catch (err) {
-      console.error('Lỗi tải danh sách đơn hàng:', err);
-      showToast('Lỗi tải đơn hàng: ' + err.message, 'error');
-    } finally {
-      setLoadingOrders(false);
-    }
-  }, [orderFilterStatus, showToast]);
-
-  const handleUpdateOrderStatus = async (orderId, newStatus, userId, vipDays = 30) => {
-    setProcessingOrderId(orderId);
-    try {
-      const { error } = await supabase
-        .from('orders')
-        .update({ status: newStatus, updated_at: new Date().toISOString() })
-        .eq('id', orderId);
-
-      if (error) throw error;
-
-      // If approved / paid, grant VIP on user's profile
-      if (newStatus === 'paid' && userId) {
-        const expiredDate = new Date();
-        expiredDate.setDate(expiredDate.getDate() + (Number(vipDays) || 30));
-        await supabase
-          .from('profiles')
-          .update({
-            is_vip: true,
-            vip_expired_at: expiredDate.toISOString(),
-          })
-          .eq('id', userId);
-      }
-
-      showToast(`Đã cập nhật trạng thái đơn thành "${newStatus}"!`, 'success');
-      fetchOrders();
-    } catch (err) {
-      showToast('Lỗi cập nhật đơn: ' + err.message, 'error');
-    } finally {
-      setProcessingOrderId(null);
-    }
-  };
-
   // Trigger loads based on active tab
   useEffect(() => {
     if (!isAdmin) return;
@@ -440,8 +373,6 @@ export default function Admin() {
       fetchCollaborators();
     } else if (activeTab === 'thongsoai') {
       fetchThongSoaiData();
-    } else if (activeTab === 'orders') {
-      fetchOrders();
     }
   }, [
     activeTab,
@@ -450,7 +381,6 @@ export default function Admin() {
     fetchReports,
     fetchCollaborators,
     fetchThongSoaiData,
-    fetchOrders,
   ]);
 
   if (!isAdmin) {
@@ -497,7 +427,7 @@ export default function Admin() {
                 Trung Tâm Quản Trị Hệ Thống
               </h1>
               <p className="text-xs sm:text-sm text-secondary-text mt-1">
-                Điều phối kho tàng học liệu, duyệt Bang Chủ, quản lý đơn hàng &amp; danh bạ sĩ tử
+                Điều phối kho tàng học liệu, duyệt Bang Chủ &amp; danh bạ sĩ tử
               </p>
             </div>
           </div>
@@ -508,7 +438,6 @@ export default function Admin() {
               { id: 'library', label: 'Quản lý Thư viện', icon: 'menu_book' },
               { id: 'users', label: 'Danh bạ & Truyền Đạo Sư', icon: 'groups' },
               { id: 'thongsoai', label: 'Sắc phong Bang Chủ', icon: 'workspace_premium' },
-              { id: 'orders', label: 'Lịch sử Đơn hàng & VIP', icon: 'receipt_long' },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -587,150 +516,6 @@ export default function Admin() {
               loadingCandidates={loadingCandidates}
               onToggleBangChu={handleToggleBangChu}
             />
-          )}
-
-          {activeTab === 'orders' && (
-            <div className="space-y-6">
-              {/* Orders Header & Filter */}
-              <div className="paper-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-display font-bold text-base text-foreground flex items-center gap-2">
-                    <span className="material-symbols-outlined text-primary" aria-hidden="true">
-                      receipt_long
-                    </span>
-                    <span>Danh sách Giao dịch &amp; Đơn hàng ({orders.length})</span>
-                  </h3>
-                  <p className="text-xs text-secondary-text mt-0.5">
-                    Quản lý các yêu cầu nâng cấp gói VIP &amp; đối soát thanh toán VietQR
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-secondary-text">Trạng thái:</span>
-                  <select
-                    value={orderFilterStatus}
-                    onChange={(e) => setOrderFilterStatus(e.target.value)}
-                    className="px-3 py-1.5 bg-paper border border-border-strong rounded-xl text-xs text-foreground focus:outline-none focus:border-primary"
-                  >
-                    <option value="all">Tất cả đơn</option>
-                    <option value="pending">Chờ thanh toán (pending)</option>
-                    <option value="paid">Đã thanh toán (paid)</option>
-                    <option value="expired">Đã hết hạn (expired)</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Orders Table */}
-              <div className="paper-card overflow-hidden">
-                {loadingOrders ? (
-                  <div className="py-16 flex justify-center">
-                    <span
-                      className="material-symbols-outlined animate-spin text-3xl text-primary"
-                      aria-hidden="true"
-                    >
-                      sync
-                    </span>
-                  </div>
-                ) : orders.length > 0 ? (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
-                      <thead className="bg-paper border-b border-border text-secondary-text font-bold uppercase tracking-wider text-[10px]">
-                        <tr>
-                          <th className="p-3.5">Mã chuyển khoản</th>
-                          <th className="p-3.5">Gói VIP</th>
-                          <th className="p-3.5">Số tiền</th>
-                          <th className="p-3.5">Thời gian tạo</th>
-                          <th className="p-3.5">Trạng thái</th>
-                          <th className="p-3.5 text-right">Thao tác</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-border">
-                        {orders.map((ord) => {
-                          const isPending = ord.status === 'pending';
-                          const isPaid = ord.status === 'paid';
-
-                          return (
-                            <tr
-                              key={ord.id}
-                              className="hover:bg-surface-alt transition-colors"
-                            >
-                              <td className="p-3.5 font-mono font-bold text-foreground">
-                                {ord.transfer_code || 'Chưa tạo'}
-                              </td>
-                              <td className="p-3.5">
-                                <span className="font-bold text-foreground">
-                                  {ord.package_id || '1m'}
-                                </span>{' '}
-                                ({ord.vip_days || 30} ngày)
-                              </td>
-                              <td className="p-3.5 font-bold text-primary tabular">
-                                {Number(ord.amount || 0).toLocaleString('vi-VN')} đ
-                              </td>
-                              <td className="p-3.5 text-muted-foreground">
-                                {new Date(ord.created_at).toLocaleString('vi-VN')}
-                              </td>
-                              <td className="p-3.5">
-                                <span
-                                  className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border uppercase ${
-                                    isPaid
-                                      ? 'bg-jade-soft text-jade border-jade-border'
-                                      : isPending
-                                        ? 'bg-gold-soft text-gold-dark border-gold'
-                                        : 'bg-surface-alt text-muted-foreground border-border'
-                                  }`}
-                                >
-                                  {ord.status}
-                                </span>
-                              </td>
-                              <td className="p-3.5 text-right space-x-2">
-                                {isPending && (
-                                  <button
-                                    type="button"
-                                    disabled={processingOrderId === ord.id}
-                                    onClick={() =>
-                                      handleUpdateOrderStatus(
-                                        ord.id,
-                                        'paid',
-                                        ord.user_id,
-                                        ord.vip_days,
-                                      )
-                                    }
-                                    className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-jade-soft text-jade border border-jade-border hover:bg-jade hover:text-white transition-all cursor-pointer"
-                                  >
-                                    Duyệt kích hoạt
-                                  </button>
-                                )}
-                                {isPaid && (
-                                  <button
-                                    type="button"
-                                    disabled={processingOrderId === ord.id}
-                                    onClick={() =>
-                                      handleUpdateOrderStatus(
-                                        ord.id,
-                                        'expired',
-                                        ord.user_id,
-                                        0,
-                                      )
-                                    }
-                                    className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-surface-alt text-secondary-text border border-border hover:text-primary transition-all cursor-pointer"
-                                  >
-                                    Đánh dấu hết hạn
-                                  </button>
-                                )}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                ) : (
-                  <div className="p-12 text-center text-sm text-secondary-text">
-                    Không có đơn hàng nào khớp bộ lọc.
-                  </div>
-                )}
-              </div>
-            </div>
           )}
         </main>
       </div>

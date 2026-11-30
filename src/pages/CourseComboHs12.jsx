@@ -20,8 +20,8 @@ const HIGHLIGHTS = [
   },
   {
     icon: 'verified',
-    title: 'Huy hiệu Học viên VIP & Hỗ trợ ưu tiên',
-    desc: 'Tài khoản được gắn nhãn VIP Combo 2K9, ưu tiên cập nhật tài liệu mới và hỗ trợ trực tiếp trong suốt mùa thi.',
+    title: 'Cộng đồng thi đua & Hỗ trợ ưu tiên',
+    desc: 'Ưu tiên cập nhật tài liệu mới, lộ trình ôn luyện và hỗ trợ trực tiếp trong suốt mùa thi.',
   },
 ];
 

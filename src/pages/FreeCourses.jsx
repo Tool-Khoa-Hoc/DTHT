@@ -365,7 +365,7 @@ export default function FreeCourses() {
                       to="/hoc-online"
                       className="btn-arena btn-arena-gold btn-arena-sm"
                     >
-                      <span>Kho 2K9 VIP</span>
+                      <span>Kho Học Online 2K9</span>
                     </Link>
                   </div>
                 </>
